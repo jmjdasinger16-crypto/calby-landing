@@ -1,0 +1,17 @@
+{
+  "name": "calby-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Calby.edu marketing landing page — static site served by a tiny Express server, deployed on Railway.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
