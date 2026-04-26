@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you | Calby</title>
+  <meta name="description" content="Your Calby application has been received.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">C</span>
+          <span class="brand-name">Cal<span>by</span></span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="program.html">Program</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+        <a class="nav-cta" href="index.html#apply" data-track="nav-apply">Apply Now</a>
+        <button class="nav-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section style="padding: 100px 0;">
+      <div class="container prose text-center">
+        <h1>Thank you. We've got your application.</h1>
+        <p style="font-size:1.15rem; color:var(--ink-soft);">
+          A real person on the admissions team will review your application and reach out within five business days. Watch your inbox &mdash; including spam &mdash; and answer if we call from a Texas number.
+        </p>
+
+        <div class="alert alert-info text-left" style="max-width:640px; margin: 30px auto;">
+          <strong>While you wait:</strong>
+          <ul style="margin: 10px 0 0; padding-left: 1.2em;">
+            <li>Read the <a href="program.html">full curriculum</a> so you know what to expect each module.</li>
+            <li>Browse the <a href="faq.html">FAQ</a> for answers to common questions about licensure and clinicals.</li>
+            <li>Set aside 20&ndash;25 hours per week in your calendar &mdash; this is what successful students do.</li>
+          </ul>
+        </div>
+
+        <p>
+          <a class="btn btn-dark" href="index.html">Back to home</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:0; padding:0;">
+        <span>&copy; <span id="year"></span> Calby. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/nav.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
