@@ -81,30 +81,28 @@
   rangeSel.addEventListener("change", loadData);
 
   // ---- data load ----
+  // Uses the same-origin /api/admin-data proxy in server.js to avoid
+  // CORS issues fetching the Apps Script Web App directly.
   function loadData() {
-    var cfg = window.CALBY_CONFIG || {};
-    var endpoint = cfg.appsScriptUrl;
-    if (!endpoint || endpoint === "APPS_SCRIPT_WEB_APP_URL") {
-      alert("appsScriptUrl is not configured. Set it in config.js.");
-      return;
-    }
     var days = rangeSel.value;
-    var url = endpoint + (endpoint.indexOf("?") >= 0 ? "&" : "?")
-      + "action=read&days=" + encodeURIComponent(days);
+    var url = "/api/admin-data?days=" + encodeURIComponent(days);
 
     setText("kpi-visits", "…");
     setText("kpi-uniques", "…");
     setText("kpi-apps", "…");
     setText("kpi-conv", "…");
 
-    fetch(url, { method: "GET", credentials: "omit" })
+    fetch(url, { method: "GET" })
       .then(function (r) { return r.json(); })
       .then(function (data) {
+        if (data && data.ok === false) {
+          throw new Error(data.error || "Server error");
+        }
         render(data);
       })
       .catch(function (err) {
         console.error(err);
-        alert("Couldn't load data from Apps Script. Check the URL and that the script is deployed as 'Anyone'.");
+        alert("Couldn't load data. Check that APPS_SCRIPT_URL is set in Railway and the script is deployed to 'Anyone'.");
       });
   }
 
