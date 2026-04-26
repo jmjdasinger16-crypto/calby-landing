@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Calby Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="admin-shell">
+
+  <!-- Login gate -->
+  <div id="login-gate" class="container" style="max-width:460px; padding-top:80px;">
+    <div class="form-card">
+      <h2>Calby Admin</h2>
+      <p class="muted">Enter the admin password to view visits and applications.</p>
+      <div class="field" style="margin-top:14px;">
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password">
+      </div>
+      <div id="login-error" class="alert alert-error" style="display:none; margin-top:14px;">Wrong password.</div>
+      <button id="login-btn" class="btn btn-dark btn-block" style="margin-top:16px;">Sign in</button>
+      <p class="muted" style="font-size:.82rem; margin-top:14px;">
+        This is a client-side gate. Don't put truly sensitive data in this dashboard. The Google Sheet is your real source of truth.
+      </p>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="container" style="display:none;">
+    <header style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h1 style="margin:0; font-size:2rem;">Calby Dashboard</h1>
+        <p class="muted" style="margin:4px 0 0;">Site visits and applications &mdash; live from the connected Google Sheet.</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <select id="range">
+          <option value="1">Last 24 hours</option>
+          <option value="7" selected>Last 7 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="0">All time</option>
+        </select>
+        <button id="refresh" class="btn btn-dark" style="padding:10px 16px; font-size:.9rem;">Refresh</button>
+        <button id="logout" class="btn btn-ghost" style="color:var(--brand-deep); border-color:var(--rule); padding:10px 16px; font-size:.9rem;">Sign out</button>
+      </div>
+    </header>
+
+    <!-- KPI cards -->
+    <div class="admin-grid">
+      <div class="kpi"><div class="lbl">Total visits</div><div class="num" id="kpi-visits">—</div></div>
+      <div class="kpi"><div class="lbl">Unique visitors</div><div class="num" id="kpi-uniques">—</div></div>
+      <div class="kpi"><div class="lbl">Applications</div><div class="num" id="kpi-apps">—</div></div>
+      <div class="kpi"><div class="lbl">Conversion rate</div><div class="num" id="kpi-conv">—</div></div>
+    </div>
+
+    <!-- Top pages -->
+    <div class="admin-table-wrap">
+      <header><h3>Top pages</h3><span class="muted" id="pages-meta">—</span></header>
+      <table class="admin-table" id="pages-table">
+        <thead><tr><th>Path</th><th>Views</th><th style="width:30%;">Share</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Top events / clicks -->
+    <div class="admin-table-wrap">
+      <header><h3>Top tracked events</h3><span class="muted">CTA clicks, form interactions</span></header>
+      <table class="admin-table" id="events-table">
+        <thead><tr><th>Event</th><th>Count</th><th style="width:30%;">Share</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Referrers -->
+    <div class="admin-table-wrap">
+      <header><h3>Top referrers</h3><span class="muted">Where visitors arrive from</span></header>
+      <table class="admin-table" id="ref-table">
+        <thead><tr><th>Source</th><th>Visits</th><th style="width:30%;">Share</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Applications -->
+    <div class="admin-table-wrap">
+      <header><h3>Applications</h3><span class="muted" id="apps-meta">—</span></header>
+      <table class="admin-table" id="apps-table">
+        <thead>
+          <tr>
+            <th>Submitted</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Track</th>
+            <th>Location</th>
+            <th>ZIP</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Recent visits (raw) -->
+    <div class="admin-table-wrap">
+      <header><h3>Recent visits</h3><span class="muted">Most recent 50 events</span></header>
+      <table class="admin-table" id="visits-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Type</th>
+            <th>Path / Event</th>
+            <th>Visitor</th>
+            <th>Referrer</th>
+            <th>UTM source</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <p class="muted" style="font-size:.8rem; text-align:center; margin: 24px 0 60px;">
+      Data shown is read directly from your Google Sheet via the Apps Script web app. To see raw rows, open the sheet itself.
+    </p>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
