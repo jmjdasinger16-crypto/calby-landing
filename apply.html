@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application Form | Calby</title>
+  <meta name="description" content="Calby program application form. Complete after paying the $20 admission fee.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main" class="skip">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">C</span>
+          <span class="brand-name">Cal<span>by</span></span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="program.html">Program</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+        <a class="nav-cta" href="index.html#apply" data-track="nav-apply">Apply Now</a>
+        <button class="nav-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-header">
+      <div class="container">
+        <div class="breadcrumb">Apply / Application Form</div>
+        <h1>Your application.</h1>
+        <p>Welcome &mdash; thank you for taking the next step. This form takes about 5 minutes. We'll review and respond within 5 business days.</p>
+      </div>
+    </header>
+
+    <section>
+      <div class="container">
+
+        <!-- Lock screen: shown if visitor reached this page without ?paid=1 -->
+        <div id="lock" class="form-card lock-screen" style="display:none;">
+          <div class="icon-lock">&#9776;</div>
+          <h2 style="margin-bottom:8px;">Application is opened after payment</h2>
+          <p class="muted">The application form is unlocked after you complete the $20 admission application fee through our secure Stripe link. This keeps applications focused on serious applicants.</p>
+          <p style="margin-top:18px;">
+            <a class="btn btn-dark" href="STRIPE_PAYMENT_LINK_HERE" data-track="apply-locked-stripe-cta" id="stripe-cta">Pay $20 &amp; Apply</a>
+          </p>
+          <p class="muted" style="margin-top:14px; font-size:.9rem;">
+            Already paid but landed here without the redirect parameter?
+            <a href="apply.html?paid=1">Click here to open the form</a>.
+          </p>
+        </div>
+
+        <!-- The actual form -->
+        <form id="apply-form" class="form-card" style="display:none;" novalidate>
+
+          <div class="alert alert-success" style="margin-bottom:24px;">
+            Payment confirmed. Please complete the application below &mdash; this is the last step.
+          </div>
+
+          <h2 style="margin-bottom:6px;">About you</h2>
+          <p class="muted" style="margin-top:0; margin-bottom:18px;">Required fields are marked <span style="color:var(--danger);">*</span></p>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="firstName">First name <span class="req">*</span></label>
+              <input id="firstName" name="firstName" type="text" required autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label for="lastName">Last name <span class="req">*</span></label>
+              <input id="lastName" name="lastName" type="text" required autocomplete="family-name">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email <span class="req">*</span></label>
+              <input id="email" name="email" type="email" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="phone">Phone <span class="req">*</span></label>
+              <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="(___) ___-____">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="dob">Date of birth <span class="req">*</span></label>
+              <input id="dob" name="dob" type="date" required>
+            </div>
+            <div class="field">
+              <label for="zip">ZIP code <span class="req">*</span></label>
+              <input id="zip" name="zip" type="text" required autocomplete="postal-code" pattern="\d{5}(-\d{4})?">
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field">
+              <label for="address">Address (city &amp; state) <span class="req">*</span></label>
+              <input id="address" name="address" type="text" required placeholder="e.g. Lubbock, TX">
+            </div>
+          </div>
+
+          <h2 style="margin-top:30px; margin-bottom:18px;">Program selection</h2>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="track">Track <span class="req">*</span></label>
+              <select id="track" name="track" required>
+                <option value="">Select one&hellip;</option>
+                <option value="RN">RN &mdash; Registered Nurse (NCLEX-RN)</option>
+                <option value="LVN">LVN &mdash; Licensed Vocational Nurse (NCLEX-PN)</option>
+                <option value="undecided">Not sure yet &mdash; want guidance</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="location">Preferred partner college <span class="req">*</span></label>
+              <select id="location" name="location" required>
+                <option value="">Select one&hellip;</option>
+                <option value="Dallas College">Dallas College</option>
+                <option value="South Plains College">South Plains College</option>
+                <option value="Cisco College">Cisco College</option>
+                <option value="Amarillo College">Amarillo College</option>
+                <option value="No preference">No preference &mdash; assign me the closest</option>
+              </select>
+            </div>
+          </div>
+
+          <h2 style="margin-top:30px; margin-bottom:18px;">Background</h2>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="education">Highest education completed <span class="req">*</span></label>
+              <select id="education" name="education" required>
+                <option value="">Select one&hellip;</option>
+                <option value="HS Diploma">High school diploma</option>
+                <option value="GED">GED</option>
+                <option value="Some college">Some college credits</option>
+                <option value="Associate degree">Associate degree</option>
+                <option value="Bachelor degree">Bachelor's degree or higher</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="employment">Current employment status</label>
+              <select id="employment" name="employment">
+                <option value="">Prefer not to say</option>
+                <option value="Full-time">Working full-time</option>
+                <option value="Part-time">Working part-time</option>
+                <option value="Caregiver">Family caregiver / homemaker</option>
+                <option value="Unemployed">Currently unemployed</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field">
+              <label for="motivation">Why do you want to become a nurse? <span class="req">*</span></label>
+              <textarea id="motivation" name="motivation" rows="4" required minlength="40" placeholder="A few sentences is plenty &mdash; we read every one."></textarea>
+              <div class="field-help">Minimum 40 characters.</div>
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field">
+              <label for="support">What kind of support will help you succeed?</label>
+              <textarea id="support" name="support" rows="3" placeholder="Tell us about anything we should know &mdash; childcare, work schedule, learning preferences, accessibility needs, etc."></textarea>
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field">
+              <label for="referral">How did you hear about Calby?</label>
+              <select id="referral" name="referral">
+                <option value="">Select one&hellip;</option>
+                <option value="Search">Search engine</option>
+                <option value="Social">Social media</option>
+                <option value="Friend">Friend / family member</option>
+                <option value="Workplace">Workplace</option>
+                <option value="Partner College">A partner college</option>
+                <option value="News">News article</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="acknowledge" name="acknowledge" required>
+            <span>I understand that the $20 application fee is non-refundable, that the Calby certificate does not grant a nursing license, and that licensure requires passing the appropriate state exam (NCLEX-RN or NCLEX-PN). <span class="req">*</span></span>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="contact-consent" name="contactConsent">
+            <span>You may contact me by email and SMS about my application and start dates.</span>
+          </label>
+
+          <!-- hidden tracking fields populated by form.js -->
+          <input type="hidden" name="visitorId" id="visitorId">
+          <input type="hidden" name="sessionId" id="sessionId">
+          <input type="hidden" name="referrer" id="referrer">
+          <input type="hidden" name="paid" id="paid" value="">
+
+          <div id="form-error" class="alert alert-error" style="display:none;"></div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submit-btn" data-track="apply-submit">
+            Submit application
+          </button>
+          <p class="muted text-center" style="margin-top:14px; font-size:.9rem;">
+            By submitting you agree we may contact you about admissions.
+          </p>
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" style="margin-bottom:14px;">
+            <span class="brand-mark">C</span>
+            <span class="brand-name" style="color:#fff;">Cal<span>by</span></span>
+          </a>
+          <p style="max-width:36ch; margin-top:14px;">
+            Calby sponsors tuition for approved RN and LVN programs at partner colleges across Texas.
+          </p>
+        </div>
+        <div>
+          <h4>Program</h4>
+          <p><a href="program.html">Curriculum</a></p>
+          <p><a href="locations.html">Locations</a></p>
+          <p><a href="faq.html">FAQ</a></p>
+        </div>
+        <div>
+          <h4>About</h4>
+          <p><a href="our-story.html">Our Story</a></p>
+          <p><a href="mailto:admissions@calby.edu">Contact</a></p>
+        </div>
+        <div>
+          <h4>Apply</h4>
+          <p><a href="index.html#apply">Start Application</a></p>
+          <p><a href="apply.html">Application Form</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Calby. All rights reserved.</span>
+        <span>Calby is a tuition-sponsorship organization. State licensure is granted by your state's board of nursing.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/form.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    (function () {
+      var cfg = window.CALBY_CONFIG || {};
+      if (cfg.stripePaymentLink && cfg.stripePaymentLink !== "STRIPE_PAYMENT_LINK_HERE") {
+        document.querySelectorAll('a[href="STRIPE_PAYMENT_LINK_HERE"]').forEach(function (a) {
+          a.setAttribute("href", cfg.stripePaymentLink);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
