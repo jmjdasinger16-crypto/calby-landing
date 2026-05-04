@@ -11,6 +11,26 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://calby-edu-application.up.railway.app/rn-program-texas.html</loc>
+    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://calby-edu-application.up.railway.app/lvn-program-texas.html</loc>
+    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://calby-edu-application.up.railway.app/rn-vs-lvn-texas.html</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://calby-edu-application.up.railway.app/admissions-texas.html</loc>
+    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://calby-edu-application.up.railway.app/locations.html</loc>
     <priority>0.9</priority>
     <changefreq>monthly</changefreq>
