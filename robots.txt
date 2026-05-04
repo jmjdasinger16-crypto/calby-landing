@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://calby-edu-application.up.railway.app/sitemap.xml
