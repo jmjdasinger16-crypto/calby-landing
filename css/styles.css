@@ -86,6 +86,7 @@ p { margin: 0 0 1em; }
   align-items: center;
   justify-content: space-between;
   padding: 14px 0;
+  position: relative; /* FIX: anchors the absolute-positioned mobile dropdown */
 }
 .brand {
   display: flex;
@@ -148,6 +149,13 @@ p { margin: 0 0 1em; }
   display: none;
   background: none; border: 0; cursor: pointer;
   padding: 8px;
+  /* FIX: ensure tap target is reachable above any overlapping content */
+  position: relative;
+  z-index: 10;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
 }
 .nav-toggle span {
   display: block;
@@ -158,7 +166,7 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 880px) {
   .nav-links, .nav-cta { display: none; }
-  .nav-toggle { display: block; }
+  .nav-toggle { display: flex; }
   .nav.open .nav-links {
     display: flex;
     position: absolute;
@@ -168,6 +176,9 @@ p { margin: 0 0 1em; }
     border-bottom: 1px solid var(--rule);
     padding: 16px 24px;
     gap: 12px;
+    /* FIX: sit above page content so nothing blocks taps */
+    z-index: 200;
+    box-shadow: var(--shadow-md);
   }
   .nav.open .nav-cta {
     display: inline-block;
