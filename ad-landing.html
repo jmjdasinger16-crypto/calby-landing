@@ -43,10 +43,8 @@
     .lp-trust svg { color: var(--brand-warm); flex-shrink: 0; }
     @media (max-width: 600px) { .lp-trust { display: none; } }
 
-    /* hero stays full — just remove extra margin from site header */
     .hero { padding: 80px 0 100px; }
 
-    /* 4-stat row for landing */
     .hero-stats-lp {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -57,7 +55,6 @@
     @media (max-width: 860px) { .hero-stats-lp { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 480px) { .hero-stats-lp { grid-template-columns: 1fr 1fr; } }
 
-    /* trust badges below hero */
     .trust-strip {
       background: var(--paper-cream);
       border-bottom: 1px solid var(--rule);
@@ -79,7 +76,6 @@
     }
     .trust-item svg { color: var(--brand-mid); }
 
-    /* sticky apply CTA at bottom on mobile */
     .sticky-cta {
       display: none;
       position: fixed;
@@ -102,7 +98,6 @@
     }
     @media (max-width: 700px) { .sticky-cta { display: block; } }
 
-    /* qualify section */
     .qualify-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -120,7 +115,6 @@
     .q-yes { background: #e8f3e9; color: var(--success); }
     .q-no  { background: #fde7e6; color: #b3261e; }
 
-    /* CTA card */
     .cta-card {
       background: var(--paper-cream);
       border: 1px solid var(--rule);
@@ -134,7 +128,6 @@
     .fee-note { font-size: .8rem; color: var(--ink-soft); margin-top: 10px; }
     .fee-note svg { display: inline; vertical-align: middle; margin-right: 3px; }
 
-    /* covered grid */
     .covered-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -165,7 +158,6 @@
     .fine { font-size: .82rem; color: rgba(255,255,255,.65); margin-top: 14px; }
     .fine a { color: rgba(255,255,255,.65); text-decoration: underline; }
 
-    /* footer for lp — minimal */
     .lp-footer {
       background: #082930;
       color: rgba(255,255,255,.55);
@@ -177,7 +169,6 @@
     .lp-footer a { color: rgba(255,255,255,.55); text-decoration: underline; }
     @media (max-width: 700px) { .lp-footer { padding-bottom: 80px; } }
 
-    /* small util */
     .bg-brand { background: var(--brand-deep); color: #fff; }
     .bg-brand h2 { color: #fff; }
     .bg-brand .section-eyebrow { color: var(--brand-warm); }
@@ -191,7 +182,7 @@
     Applications open now &mdash; <strong>Tuition is fully sponsored by Calby.</strong> You pay $20 to apply.
   </div>
 
-  <!-- MINIMAL NAV (logo + trust signal only, no links) -->
+  <!-- MINIMAL NAV -->
   <div class="lp-nav">
     <div class="container">
       <a class="brand" href="index.html">
@@ -387,6 +378,8 @@
   </div>
 
   <script src="/js/config.js"></script>
+  <!-- Google Ads global site tag + click-conversion tracking -->
+  <script src="/js/gtag.js"></script>
   <script src="/js/tracker.js" defer></script>
 
 </body>
