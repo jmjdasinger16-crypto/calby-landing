@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grant Acceptance Form | Calby</title>
+  <meta name="description" content="Official Calby Grant Acceptance Form. Complete this form to formally accept your Calby grant award.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .acceptance-statement {
+      background: var(--surface, #f9f8f5);
+      border: 1px solid var(--border, #dcd9d5);
+      border-radius: 8px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--text, #28251d);
+    }
+    .acceptance-statement .applicant-name-inline {
+      display: inline-block;
+      min-width: 220px;
+      border-bottom: 2px solid var(--primary, #01696f);
+      color: var(--primary, #01696f);
+      font-weight: 600;
+      font-style: italic;
+      padding: 0 4px;
+    }
+    .payout-section {
+      border: 1px solid var(--border, #dcd9d5);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .payout-tab-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .payout-tab-btn {
+      padding: 14px;
+      text-align: center;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      border: none;
+      background: var(--surface-offset, #f3f0ec);
+      color: var(--text-muted, #7a7974);
+      border-bottom: 2px solid var(--border, #dcd9d5);
+      transition: all 180ms ease;
+    }
+    .payout-tab-btn.active {
+      background: #fff;
+      color: var(--primary, #01696f);
+      border-bottom: 2px solid var(--primary, #01696f);
+    }
+    .payout-panel {
+      display: none;
+      padding: 24px;
+    }
+    .payout-panel.active { display: block; }
+    .section-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      margin-top: 32px;
+      color: var(--text, #28251d);
+    }
+    .ref-card {
+      border: 1px solid var(--border, #dcd9d5);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      background: var(--surface, #f9f8f5);
+    }
+    .ref-card h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      color: var(--text-muted, #7a7974);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">C</span>
+          <span class="brand-name">Cal<span>by</span></span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="program.html">Program</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+        <a class="nav-cta" href="index.html#apply">Apply Now</a>
+        <button class="nav-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-header">
+      <div class="container">
+        <div class="breadcrumb">Apply / Grant Acceptance</div>
+        <h1>Grant Acceptance Form.</h1>
+        <p>Please complete this form to formally accept your Calby grant award. All information submitted is confidential and used solely for disbursement and enrollment purposes.</p>
+      </div>
+    </header>
+
+    <section>
+      <div class="container">
+        <form id="acceptance-form" class="form-card" novalidate>
+
+          <!-- ACCEPTANCE STATEMENT -->
+          <h2 style="margin-bottom: 16px;">Acceptance Statement</h2>
+
+          <div class="acceptance-statement" id="acceptance-preview">
+            I, <span class="applicant-name-inline" id="name-preview">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, hereby accept the Calby Educational Grant and affirm my sincere intent to use the awarded funds exclusively for the purpose of advancing my education in an accredited nursing or healthcare program. I understand that this grant is provided in good faith by Calby and that its disbursement is contingent upon my continued enrollment and satisfactory academic progress. I acknowledge that misuse of these funds or misrepresentation of any information provided in this form may result in the revocation of this award and potential recovery of disbursed funds. I agree to notify Calby promptly of any changes to my enrollment status, institution, or contact information.
+          </div>
+
+          <!-- APPLICANT INFO -->
+          <h2 style="margin-bottom: 6px;">Applicant Information</h2>
+          <p class="muted" style="margin-top:0; margin-bottom:18px;">Required fields are marked <span style="color:var(--danger);">*</span></p>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="firstName">First name <span class="req">*</span></label>
+              <input id="firstName" name="firstName" type="text" required autocomplete="given-name" placeholder="First name">
+            </div>
+            <div class="field">
+              <label for="lastName">Last name <span class="req">*</span></label>
+              <input id="lastName" name="lastName" type="text" required autocomplete="family-name" placeholder="Last name">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email address <span class="req">*</span></label>
+              <input id="email" name="email" type="email" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="phone">Phone number <span class="req">*</span></label>
+              <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="(___) ___-____">
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field">
+              <label for="mailingAddress">Mailing address <span class="req">*</span></label>
+              <input id="mailingAddress" name="mailingAddress" type="text" required autocomplete="street-address" placeholder="Street address, City, State, ZIP">
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field">
+              <label for="institution">Enrolled institution <span class="req">*</span></label>
+              <input id="institution" name="institution" type="text" required placeholder="e.g. South Plains College, Lubbock, TX">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="program">Program of study <span class="req">*</span></label>
+              <select id="program" name="program" required>
+                <option value="">Select one&hellip;</option>
+                <option value="RN">RN &mdash; Registered Nurse (NCLEX-RN)</option>
+                <option value="LVN">LVN &mdash; Licensed Vocational Nurse (NCLEX-PN)</option>
+                <option value="Other">Other healthcare program</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="startDate">Expected start date <span class="req">*</span></label>
+              <input id="startDate" name="startDate" type="date" required>
+            </div>
+          </div>
+
+          <!-- GRANT DISBURSEMENT -->
+          <p class="section-label">Grant Disbursement Preference</p>
+          <p class="muted" style="margin-bottom: 16px;">Please select your preferred method for receiving your grant funds. All information is encrypted and handled securely.</p>
+
+          <div class="payout-section">
+            <div class="payout-tab-header" role="tablist">
+              <button type="button" class="payout-tab-btn active" role="tab" aria-selected="true" data-tab="check" onclick="switchTab('check')">
+                &#9956; Check by Mail
+              </button>
+              <button type="button" class="payout-tab-btn" role="tab" aria-selected="false" data-tab="bank" onclick="switchTab('bank')">
+                &#127968; Direct Bank Deposit
+              </button>
+            </div>
+
+            <div class="payout-panel active" id="panel-check">
+              <p class="muted" style="margin-bottom: 18px; font-size: .92rem;">A physical check will be mailed to the address you provide below. Please allow 7&ndash;10 business days for delivery.</p>
+              <div class="form-row single">
+                <div class="field">
+                  <label for="checkPayee">Check payable to (full legal name) <span class="req">*</span></label>
+                  <input id="checkPayee" name="checkPayee" type="text" placeholder="Full legal name as it appears on your ID">
+                </div>
+              </div>
+              <div class="form-row single">
+                <div class="field">
+                  <label for="checkAddress">Mailing address for check <span class="req">*</span></label>
+                  <input id="checkAddress" name="checkAddress" type="text" placeholder="Street address, City, State, ZIP">
+                </div>
+              </div>
+            </div>
+
+            <div class="payout-panel" id="panel-bank">
+              <p class="muted" style="margin-bottom: 18px; font-size: .92rem;">Funds will be deposited directly into your bank account within 3&ndash;5 business days of approval. Please ensure your banking information is accurate.</p>
+              <div class="form-row">
+                <div class="field">
+                  <label for="bankName">Bank name <span class="req">*</span></label>
+                  <input id="bankName" name="bankName" type="text" placeholder="e.g. Chase, Wells Fargo">
+                </div>
+                <div class="field">
+                  <label for="accountHolder">Account holder name <span class="req">*</span></label>
+                  <input id="accountHolder" name="accountHolder" type="text" placeholder="Full legal name on account">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="routingNumber">Routing number <span class="req">*</span></label>
+                  <input id="routingNumber" name="routingNumber" type="text" placeholder="9-digit routing number" maxlength="9">
+                </div>
+                <div class="field">
+                  <label for="accountNumber">Account number <span class="req">*</span></label>
+                  <input id="accountNumber" name="accountNumber" type="text" placeholder="Account number">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="accountType">Account type <span class="req">*</span></label>
+                  <select id="accountType" name="accountType">
+                    <option value="">Select one&hellip;</option>
+                    <option value="Checking">Checking</option>
+                    <option value="Savings">Savings</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REFERENCES -->
+          <p class="section-label">References</p>
+          <p class="muted" style="margin-bottom: 20px;">Please provide two personal or professional references. References may be friends, family members, current or former coworkers, or colleagues. References will only be contacted if necessary to verify your application.</p>
+
+          <div class="ref-card">
+            <h4>Reference 1</h4>
+            <div class="form-row">
+              <div class="field">
+                <label for="ref1Name">Full name <span class="req">*</span></label>
+                <input id="ref1Name" name="ref1Name" type="text" required placeholder="Full name">
+              </div>
+              <div class="field">
+                <label for="ref1Relationship">Relationship to you <span class="req">*</span></label>
+                <select id="ref1Relationship" name="ref1Relationship" required>
+                  <option value="">Select one&hellip;</option>
+                  <option value="Friend">Friend</option>
+                  <option value="Family">Family member</option>
+                  <option value="Current Coworker">Current coworker</option>
+                  <option value="Former Coworker">Former coworker</option>
+                  <option value="Supervisor">Current or former supervisor</option>
+                  <option value="Colleague">Professional colleague</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="ref1Phone">Phone number <span class="req">*</span></label>
+                <input id="ref1Phone" name="ref1Phone" type="tel" required placeholder="(___) ___-____">
+              </div>
+              <div class="field">
+                <label for="ref1Email">Email address</label>
+                <input id="ref1Email" name="ref1Email" type="email" placeholder="Optional">
+              </div>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <h4>Reference 2</h4>
+            <div class="form-row">
+              <div class="field">
+                <label for="ref2Name">Full name <span class="req">*</span></label>
+                <input id="ref2Name" name="ref2Name" type="text" required placeholder="Full name">
+              </div>
+              <div class="field">
+                <label for="ref2Relationship">Relationship to you <span class="req">*</span></label>
+                <select id="ref2Relationship" name="ref2Relationship" required>
+                  <option value="">Select one&hellip;</option>
+                  <option value="Friend">Friend</option>
+                  <option value="Family">Family member</option>
+                  <option value="Current Coworker">Current coworker</option>
+                  <option value="Former Coworker">Former coworker</option>
+                  <option value="Supervisor">Current or former supervisor</option>
+                  <option value="Colleague">Professional colleague</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="ref2Phone">Phone number <span class="req">*</span></label>
+                <input id="ref2Phone" name="ref2Phone" type="tel" required placeholder="(___) ___-____">
+              </div>
+              <div class="field">
+                <label for="ref2Email">Email address</label>
+                <input id="ref2Email" name="ref2Email" type="email" placeholder="Optional">
+              </div>
+            </div>
+          </div>
+
+          <!-- ATTESTATION -->
+          <p class="section-label">Certification &amp; Signature</p>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="certify" name="certify" required>
+            <span>I certify that all information provided in this form is accurate and complete to the best of my knowledge. I understand that any false or misleading information may result in the immediate revocation of my grant award. <span class="req">*</span></span>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="termsAgree" name="termsAgree" required>
+            <span>I have read and agree to the Calby Grant Terms &amp; Conditions, including the disbursement policy and academic progress requirements. <span class="req">*</span></span>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="contactConsent" name="contactConsent">
+            <span>Calby may contact me by email, phone, or SMS regarding my grant status and enrollment progress.</span>
+          </label>
+
+          <div style="margin: 24px 0 8px;">
+            <label for="eSignature">Electronic signature (type your full legal name) <span class="req">*</span></label>
+            <input id="eSignature" name="eSignature" type="text" required placeholder="Type your full legal name to sign" style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.2rem; font-style:italic;">
+            <div class="field-help">By typing your name above, you are providing a legally binding electronic signature.</div>
+          </div>
+
+          <div style="margin-bottom: 8px;">
+            <label for="signDate">Date <span class="req">*</span></label>
+            <input id="signDate" name="signDate" type="date" required style="max-width: 200px;">
+          </div>
+
+          <div id="form-error" class="alert alert-error" style="display:none; margin-top: 16px;"></div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submit-btn" style="margin-top: 24px;">
+            Submit Acceptance Form
+          </button>
+          <p class="muted text-center" style="margin-top:14px; font-size:.9rem;">
+            Questions? Contact us at <a href="mailto:representativecalby@gmail.com">representativecalby@gmail.com</a> or call <a href="tel:8063195785">(806) 319-5785</a>.
+          </p>
+
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" style="margin-bottom:14px;">
+            <span class="brand-mark">C</span>
+            <span class="brand-name" style="color:#fff;">Cal<span>by</span></span>
+          </a>
+          <p style="max-width:36ch; margin-top:14px;">
+            Calby sponsors tuition for approved RN and LVN programs at partner colleges across Texas.
+          </p>
+        </div>
+        <div>
+          <h4>Program</h4>
+          <p><a href="program.html">Curriculum</a></p>
+          <p><a href="locations.html">Locations</a></p>
+          <p><a href="faq.html">FAQ</a></p>
+        </div>
+        <div>
+          <h4>About</h4>
+          <p><a href="our-story.html">Our Story</a></p>
+          <p><a href="mailto:representativecalby@gmail.com">Contact</a></p>
+        </div>
+        <div>
+          <h4>Apply</h4>
+          <p><a href="index.html#apply">Start Application</a></p>
+          <p><a href="apply.html">Application Form</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Calby. All rights reserved.</span>
+        <span>Calby is a tuition-sponsorship organization. State licensure is granted by your state's board of nursing.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const firstInput = document.getElementById("firstName");
+    const lastInput = document.getElementById("lastName");
+    const namePreview = document.getElementById("name-preview");
+    function updateName() {
+      const full = (firstInput.value.trim() + " " + lastInput.value.trim()).trim();
+      namePreview.textContent = full || "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0";
+    }
+    firstInput.addEventListener("input", updateName);
+    lastInput.addEventListener("input", updateName);
+    function switchTab(tab) {
+      document.querySelectorAll(".payout-tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+        b.setAttribute("aria-selected", b.dataset.tab === tab);
+      });
+      document.querySelectorAll(".payout-panel").forEach(p => {
+        p.classList.toggle("active", p.id === "panel-" + tab);
+      });
+    }
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("signDate").value = today;
+  </script>
+</body>
+</html>
