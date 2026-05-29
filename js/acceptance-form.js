@@ -21,16 +21,16 @@
 //         "Institution", "Program", "Start Date",
 //         "Payout Method", "Check Payee", "Check Address",
 //         "Bank Name", "Account Holder", "Routing", "Account Number", "Account Type",
-//         "Ref1 Name", "Ref1 Rel", "Ref1 Phone", "Ref1 Email",
-//         "Ref2 Name", "Ref2 Rel", "Ref2 Phone", "Ref2 Email",
-//         "Ref3 Name", "Ref3 Rel", "Ref3 Phone", "Ref3 Email",
-//         "Ref4 Name", "Ref4 Rel", "Ref4 Phone", "Ref4 Email",
-//         "Ref5 Name", "Ref5 Rel", "Ref5 Phone", "Ref5 Email",
-//         "Ref6 Name", "Ref6 Rel", "Ref6 Phone", "Ref6 Email",
-//         "Ref7 Name", "Ref7 Rel", "Ref7 Phone", "Ref7 Email",
-//         "Ref8 Name", "Ref8 Rel", "Ref8 Phone", "Ref8 Email",
-//         "Ref9 Name", "Ref9 Rel", "Ref9 Phone", "Ref9 Email",
-//         "Ref10 Name", "Ref10 Rel", "Ref10 Phone", "Ref10 Email",
+//         "Ref1 Name", "Ref1 Rel", "Ref1 Phone", "Ref1 Email", "Ref1 Address",
+//         "Ref2 Name", "Ref2 Rel", "Ref2 Phone", "Ref2 Email", "Ref2 Address",
+//         "Ref3 Name", "Ref3 Rel", "Ref3 Phone", "Ref3 Email", "Ref3 Address",
+//         "Ref4 Name", "Ref4 Rel", "Ref4 Phone", "Ref4 Email", "Ref4 Address",
+//         "Ref5 Name", "Ref5 Rel", "Ref5 Phone", "Ref5 Email", "Ref5 Address",
+//         "Ref6 Name", "Ref6 Rel", "Ref6 Phone", "Ref6 Email", "Ref6 Address",
+//         "Ref7 Name", "Ref7 Rel", "Ref7 Phone", "Ref7 Email", "Ref7 Address",
+//         "Ref8 Name", "Ref8 Rel", "Ref8 Phone", "Ref8 Email", "Ref8 Address",
+//         "Ref9 Name", "Ref9 Rel", "Ref9 Phone", "Ref9 Email", "Ref9 Address",
+//         "Ref10 Name", "Ref10 Rel", "Ref10 Phone", "Ref10 Email", "Ref10 Address",
 //         "E-Signature", "Sign Date"
 //       ]);
 //     }
@@ -40,16 +40,16 @@
 //       d.institution, d.program, d.startDate,
 //       d.payoutMethod, d.checkPayee, d.checkAddress,
 //       d.bankName, d.accountHolder, d.routingNumber, d.accountNumber, d.accountType,
-//       d.ref1Name, d.ref1Relationship, d.ref1Phone, d.ref1Email,
-//       d.ref2Name, d.ref2Relationship, d.ref2Phone, d.ref2Email,
-//       d.ref3Name, d.ref3Relationship, d.ref3Phone, d.ref3Email,
-//       d.ref4Name, d.ref4Relationship, d.ref4Phone, d.ref4Email,
-//       d.ref5Name, d.ref5Relationship, d.ref5Phone, d.ref5Email,
-//       d.ref6Name, d.ref6Relationship, d.ref6Phone, d.ref6Email,
-//       d.ref7Name, d.ref7Relationship, d.ref7Phone, d.ref7Email,
-//       d.ref8Name, d.ref8Relationship, d.ref8Phone, d.ref8Email,
-//       d.ref9Name, d.ref9Relationship, d.ref9Phone, d.ref9Email,
-//       d.ref10Name, d.ref10Relationship, d.ref10Phone, d.ref10Email,
+//       d.ref1Name, d.ref1Relationship, d.ref1Phone, d.ref1Email, d.ref1Address,
+//       d.ref2Name, d.ref2Relationship, d.ref2Phone, d.ref2Email, d.ref2Address,
+//       d.ref3Name, d.ref3Relationship, d.ref3Phone, d.ref3Email, d.ref3Address,
+//       d.ref4Name, d.ref4Relationship, d.ref4Phone, d.ref4Email, d.ref4Address,
+//       d.ref5Name, d.ref5Relationship, d.ref5Phone, d.ref5Email, d.ref5Address,
+//       d.ref6Name, d.ref6Relationship, d.ref6Phone, d.ref6Email, d.ref6Address,
+//       d.ref7Name, d.ref7Relationship, d.ref7Phone, d.ref7Email, d.ref7Address,
+//       d.ref8Name, d.ref8Relationship, d.ref8Phone, d.ref8Email, d.ref8Address,
+//       d.ref9Name, d.ref9Relationship, d.ref9Phone, d.ref9Email, d.ref9Address,
+//       d.ref10Name, d.ref10Relationship, d.ref10Phone, d.ref10Email, d.ref10Address,
 //       d.eSignature, d.signDate
 //     ]);
 //     MailApp.sendEmail({
@@ -83,7 +83,6 @@ document.addEventListener("DOMContentLoaded", function () {
   var btn    = document.getElementById("submit-btn");
   var errBox = document.getElementById("form-error");
 
-  // Determine active payout tab
   function activePayoutTab() {
     var active = document.querySelector(".payout-tab-btn.active");
     return active ? active.dataset.tab : "check";
@@ -107,14 +106,12 @@ document.addEventListener("DOMContentLoaded", function () {
     btn.disabled    = true;
     btn.textContent = "Submitting\u2026";
 
-    // Collect all form fields
     var raw = {};
     new FormData(form).forEach(function (val, key) { raw[key] = val; });
 
     var tab = activePayoutTab();
 
     var data = {
-      // Applicant
       firstName:      raw.firstName      || "",
       lastName:       raw.lastName       || "",
       email:          raw.email          || "",
@@ -124,7 +121,6 @@ document.addEventListener("DOMContentLoaded", function () {
       program:        raw.program        || "",
       startDate:      raw.startDate      || "",
 
-      // Payout
       payoutMethod:  tab,
       checkPayee:    tab === "check" ? (raw.checkPayee   || "") : "",
       checkAddress:  tab === "check" ? (raw.checkAddress || "") : "",
@@ -134,25 +130,23 @@ document.addEventListener("DOMContentLoaded", function () {
       accountNumber: tab === "bank"  ? (raw.accountNumber  || "") : "",
       accountType:   tab === "bank"  ? (raw.accountType    || "") : "",
 
-      // References 1–10
-      ref1Name: raw.ref1Name||"" , ref1Relationship: raw.ref1Relationship||"" , ref1Phone: raw.ref1Phone||"" , ref1Email: raw.ref1Email||"",
-      ref2Name: raw.ref2Name||"" , ref2Relationship: raw.ref2Relationship||"" , ref2Phone: raw.ref2Phone||"" , ref2Email: raw.ref2Email||"",
-      ref3Name: raw.ref3Name||"" , ref3Relationship: raw.ref3Relationship||"" , ref3Phone: raw.ref3Phone||"" , ref3Email: raw.ref3Email||"",
-      ref4Name: raw.ref4Name||"" , ref4Relationship: raw.ref4Relationship||"" , ref4Phone: raw.ref4Phone||"" , ref4Email: raw.ref4Email||"",
-      ref5Name: raw.ref5Name||"" , ref5Relationship: raw.ref5Relationship||"" , ref5Phone: raw.ref5Phone||"" , ref5Email: raw.ref5Email||"",
-      ref6Name: raw.ref6Name||"" , ref6Relationship: raw.ref6Relationship||"" , ref6Phone: raw.ref6Phone||"" , ref6Email: raw.ref6Email||"",
-      ref7Name: raw.ref7Name||"" , ref7Relationship: raw.ref7Relationship||"" , ref7Phone: raw.ref7Phone||"" , ref7Email: raw.ref7Email||"",
-      ref8Name: raw.ref8Name||"" , ref8Relationship: raw.ref8Relationship||"" , ref8Phone: raw.ref8Phone||"" , ref8Email: raw.ref8Email||"",
-      ref9Name: raw.ref9Name||"" , ref9Relationship: raw.ref9Relationship||"" , ref9Phone: raw.ref9Phone||"" , ref9Email: raw.ref9Email||"",
-      ref10Name: raw.ref10Name||"" , ref10Relationship: raw.ref10Relationship||"" , ref10Phone: raw.ref10Phone||"" , ref10Email: raw.ref10Email||"",
+      ref1Name: raw.ref1Name||"", ref1Relationship: raw.ref1Relationship||"", ref1Phone: raw.ref1Phone||"", ref1Email: raw.ref1Email||"", ref1Address: raw.ref1Address||"",
+      ref2Name: raw.ref2Name||"", ref2Relationship: raw.ref2Relationship||"", ref2Phone: raw.ref2Phone||"", ref2Email: raw.ref2Email||"", ref2Address: raw.ref2Address||"",
+      ref3Name: raw.ref3Name||"", ref3Relationship: raw.ref3Relationship||"", ref3Phone: raw.ref3Phone||"", ref3Email: raw.ref3Email||"", ref3Address: raw.ref3Address||"",
+      ref4Name: raw.ref4Name||"", ref4Relationship: raw.ref4Relationship||"", ref4Phone: raw.ref4Phone||"", ref4Email: raw.ref4Email||"", ref4Address: raw.ref4Address||"",
+      ref5Name: raw.ref5Name||"", ref5Relationship: raw.ref5Relationship||"", ref5Phone: raw.ref5Phone||"", ref5Email: raw.ref5Email||"", ref5Address: raw.ref5Address||"",
+      ref6Name: raw.ref6Name||"", ref6Relationship: raw.ref6Relationship||"", ref6Phone: raw.ref6Phone||"", ref6Email: raw.ref6Email||"", ref6Address: raw.ref6Address||"",
+      ref7Name: raw.ref7Name||"", ref7Relationship: raw.ref7Relationship||"", ref7Phone: raw.ref7Phone||"", ref7Email: raw.ref7Email||"", ref7Address: raw.ref7Address||"",
+      ref8Name: raw.ref8Name||"", ref8Relationship: raw.ref8Relationship||"", ref8Phone: raw.ref8Phone||"", ref8Email: raw.ref8Email||"", ref8Address: raw.ref8Address||"",
+      ref9Name: raw.ref9Name||"", ref9Relationship: raw.ref9Relationship||"", ref9Phone: raw.ref9Phone||"", ref9Email: raw.ref9Email||"", ref9Address: raw.ref9Address||"",
+      ref10Name: raw.ref10Name||"", ref10Relationship: raw.ref10Relationship||"", ref10Phone: raw.ref10Phone||"", ref10Email: raw.ref10Email||"", ref10Address: raw.ref10Address||"",
 
-      // Signature
-      eSignature:  raw.eSignature  || "",
-      signDate:    raw.signDate    || "",
-      certify:     !!form.certify.checked,
-      termsAgree:  !!form.termsAgree.checked,
+      eSignature:     raw.eSignature  || "",
+      signDate:       raw.signDate    || "",
+      certify:        !!form.certify.checked,
+      termsAgree:     !!form.termsAgree.checked,
       contactConsent: !!form.contactConsent.checked,
-      submittedAt: new Date().toISOString()
+      submittedAt:    new Date().toISOString()
     };
 
     var body = new URLSearchParams();
