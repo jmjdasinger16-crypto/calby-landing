@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceptance Received | Calby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main" class="skip">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">C</span>
+          <span class="brand-name">Cal<span>by</span></span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="program.html">Program</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+        <a class="nav-cta" href="index.html#apply">Apply Now</a>
+        <button class="nav-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section style="padding: clamp(4rem, 10vw, 8rem) 0; text-align: center;">
+      <div class="container" style="max-width: 600px;">
+        <div style="font-size: 3.5rem; margin-bottom: 1.5rem;">&#10003;</div>
+        <h1 style="margin-bottom: 1rem;">Acceptance received.</h1>
+        <p style="font-size: 1.1rem; color: var(--text-muted, #7a7974); margin-bottom: 2rem;">
+          Thank you for formally accepting your Calby grant. We have received your form and will be in touch within <strong>3&ndash;5 business days</strong> to confirm your disbursement details and next enrollment steps.
+        </p>
+        <p style="margin-bottom: 2.5rem; color: var(--text-muted, #7a7974);">
+          Questions? Email us at <a href="mailto:representativecalby@gmail.com">representativecalby@gmail.com</a> or call <a href="tel:8063195785">(806) 319-5785</a>.
+        </p>
+        <a href="index.html" class="btn btn-primary">Return to Home</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Calby. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/nav.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
