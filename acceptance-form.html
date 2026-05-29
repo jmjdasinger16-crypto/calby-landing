@@ -122,14 +122,11 @@
       <div class="container">
         <form id="acceptance-form" class="form-card" novalidate>
 
-          <!-- ACCEPTANCE STATEMENT -->
           <h2 style="margin-bottom: 16px;">Acceptance Statement</h2>
-
           <div class="acceptance-statement" id="acceptance-preview">
             I, <span class="applicant-name-inline" id="name-preview">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, hereby accept the Calby Educational Grant and affirm my sincere intent to use the awarded funds exclusively for the purpose of advancing my education in an accredited nursing or healthcare program. I understand that this grant is provided in good faith by Calby and that its disbursement is contingent upon my continued enrollment and satisfactory academic progress. I acknowledge that misuse of these funds or misrepresentation of any information provided in this form may result in the revocation of this award and potential recovery of disbursed funds. I agree to notify Calby promptly of any changes to my enrollment status, institution, or contact information.
           </div>
 
-          <!-- APPLICANT INFO -->
           <h2 style="margin-bottom: 6px;">Applicant Information</h2>
           <p class="muted" style="margin-top:0; margin-bottom:18px;">Required fields are marked <span style="color:var(--danger);">*</span></p>
 
@@ -185,66 +182,38 @@
             </div>
           </div>
 
-          <!-- GRANT DISBURSEMENT -->
           <p class="section-label">Grant Disbursement Preference</p>
           <p class="muted" style="margin-bottom: 16px;">Please select your preferred method for receiving your grant funds. All information is encrypted and handled securely.</p>
 
           <div class="payout-section">
             <div class="payout-tab-header" role="tablist">
-              <button type="button" class="payout-tab-btn active" role="tab" aria-selected="true" data-tab="check" onclick="switchTab('check')">
-                &#9956; Check by Mail
-              </button>
-              <button type="button" class="payout-tab-btn" role="tab" aria-selected="false" data-tab="bank" onclick="switchTab('bank')">
-                &#127968; Direct Bank Deposit
-              </button>
+              <button type="button" class="payout-tab-btn active" role="tab" aria-selected="true" data-tab="check" onclick="switchTab('check')">&#9956; Check by Mail</button>
+              <button type="button" class="payout-tab-btn" role="tab" aria-selected="false" data-tab="bank" onclick="switchTab('bank')">&#127968; Direct Bank Deposit</button>
             </div>
-
             <div class="payout-panel active" id="panel-check">
               <p class="muted" style="margin-bottom: 18px; font-size: .92rem;">A physical check will be mailed to the address you provide below. Please allow 7&ndash;10 business days for delivery.</p>
-              <div class="form-row single">
-                <div class="field">
-                  <label for="checkPayee">Check payable to (full legal name) <span class="req">*</span></label>
-                  <input id="checkPayee" name="checkPayee" type="text" placeholder="Full legal name as it appears on your ID">
-                </div>
-              </div>
-              <div class="form-row single">
-                <div class="field">
-                  <label for="checkAddress">Mailing address for check <span class="req">*</span></label>
-                  <input id="checkAddress" name="checkAddress" type="text" placeholder="Street address, City, State, ZIP">
-                </div>
-              </div>
+              <div class="form-row single"><div class="field">
+                <label for="checkPayee">Check payable to (full legal name) <span class="req">*</span></label>
+                <input id="checkPayee" name="checkPayee" type="text" placeholder="Full legal name as it appears on your ID">
+              </div></div>
+              <div class="form-row single"><div class="field">
+                <label for="checkAddress">Mailing address for check <span class="req">*</span></label>
+                <input id="checkAddress" name="checkAddress" type="text" placeholder="Street address, City, State, ZIP">
+              </div></div>
             </div>
-
             <div class="payout-panel" id="panel-bank">
-              <p class="muted" style="margin-bottom: 18px; font-size: .92rem;">Funds will be deposited directly into your bank account within 3&ndash;5 business days of approval. Please ensure your banking information is accurate.</p>
+              <p class="muted" style="margin-bottom: 18px; font-size: .92rem;">Funds will be deposited directly into your bank account within 3&ndash;5 business days of approval.</p>
               <div class="form-row">
-                <div class="field">
-                  <label for="bankName">Bank name <span class="req">*</span></label>
-                  <input id="bankName" name="bankName" type="text" placeholder="e.g. Chase, Wells Fargo">
-                </div>
-                <div class="field">
-                  <label for="accountHolder">Account holder name <span class="req">*</span></label>
-                  <input id="accountHolder" name="accountHolder" type="text" placeholder="Full legal name on account">
-                </div>
+                <div class="field"><label for="bankName">Bank name <span class="req">*</span></label><input id="bankName" name="bankName" type="text" placeholder="e.g. Chase, Wells Fargo"></div>
+                <div class="field"><label for="accountHolder">Account holder name <span class="req">*</span></label><input id="accountHolder" name="accountHolder" type="text" placeholder="Full legal name on account"></div>
               </div>
               <div class="form-row">
-                <div class="field">
-                  <label for="routingNumber">Routing number <span class="req">*</span></label>
-                  <input id="routingNumber" name="routingNumber" type="text" placeholder="9-digit routing number" maxlength="9">
-                </div>
-                <div class="field">
-                  <label for="accountNumber">Account number <span class="req">*</span></label>
-                  <input id="accountNumber" name="accountNumber" type="text" placeholder="Account number">
-                </div>
+                <div class="field"><label for="routingNumber">Routing number <span class="req">*</span></label><input id="routingNumber" name="routingNumber" type="text" placeholder="9-digit routing number" maxlength="9"></div>
+                <div class="field"><label for="accountNumber">Account number <span class="req">*</span></label><input id="accountNumber" name="accountNumber" type="text" placeholder="Account number"></div>
               </div>
               <div class="form-row">
-                <div class="field">
-                  <label for="accountType">Account type <span class="req">*</span></label>
-                  <select id="accountType" name="accountType">
-                    <option value="">Select one&hellip;</option>
-                    <option value="Checking">Checking</option>
-                    <option value="Savings">Savings</option>
-                  </select>
+                <div class="field"><label for="accountType">Account type <span class="req">*</span></label>
+                  <select id="accountType" name="accountType"><option value="">Select one&hellip;</option><option value="Checking">Checking</option><option value="Savings">Savings</option></select>
                 </div>
               </div>
             </div>
@@ -252,73 +221,27 @@
 
           <!-- REFERENCES -->
           <p class="section-label">References</p>
-          <p class="muted" style="margin-bottom: 20px;">Please provide two personal or professional references. References may be friends, family members, current or former coworkers, or colleagues. References will only be contacted if necessary to verify your application.</p>
+          <p class="muted" style="margin-bottom: 20px;">Please provide ten personal or professional references. References may be friends, family members, current or former coworkers, or colleagues. Phone number and email address are required for each reference. References will only be contacted if necessary to verify your application.</p>
 
-          <div class="ref-card">
-            <h4>Reference 1</h4>
-            <div class="form-row">
-              <div class="field">
-                <label for="ref1Name">Full name <span class="req">*</span></label>
-                <input id="ref1Name" name="ref1Name" type="text" required placeholder="Full name">
-              </div>
-              <div class="field">
-                <label for="ref1Relationship">Relationship to you <span class="req">*</span></label>
-                <select id="ref1Relationship" name="ref1Relationship" required>
-                  <option value="">Select one&hellip;</option>
-                  <option value="Friend">Friend</option>
-                  <option value="Family">Family member</option>
-                  <option value="Current Coworker">Current coworker</option>
-                  <option value="Former Coworker">Former coworker</option>
-                  <option value="Supervisor">Current or former supervisor</option>
-                  <option value="Colleague">Professional colleague</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="ref1Phone">Phone number <span class="req">*</span></label>
-                <input id="ref1Phone" name="ref1Phone" type="tel" required placeholder="(___) ___-____">
-              </div>
-              <div class="field">
-                <label for="ref1Email">Email address</label>
-                <input id="ref1Email" name="ref1Email" type="email" placeholder="Optional">
-              </div>
-            </div>
-          </div>
+          <div class="ref-card"><h4>Reference 1</h4><div class="form-row"><div class="field"><label for="ref1Name">Full name <span class="req">*</span></label><input id="ref1Name" name="ref1Name" type="text" required placeholder="Full name"></div><div class="field"><label for="ref1Relationship">Relationship to you <span class="req">*</span></label><select id="ref1Relationship" name="ref1Relationship" required><option value="">Select one&hellip;</option><option value="Friend">Friend</option><option value="Family">Family member</option><option value="Current Coworker">Current coworker</option><option value="Former Coworker">Former coworker</option><option value="Supervisor">Current or former supervisor</option><option value="Colleague">Professional colleague</option><option value="Other">Other</option></select></div></div><div class="form-row"><div class="field"><label for="ref1Phone">Phone number <span class="req">*</span></label><input id="ref1Phone" name="ref1Phone" type="tel" required placeholder="(___) ___-____"></div><div class="field"><label for="ref1Email">Email address <span class="req">*</span></label><input id="ref1Email" name="ref1Email" type="email" required placeholder="email@example.com"></div></div></div>
 
-          <div class="ref-card">
-            <h4>Reference 2</h4>
-            <div class="form-row">
-              <div class="field">
-                <label for="ref2Name">Full name <span class="req">*</span></label>
-                <input id="ref2Name" name="ref2Name" type="text" required placeholder="Full name">
-              </div>
-              <div class="field">
-                <label for="ref2Relationship">Relationship to you <span class="req">*</span></label>
-                <select id="ref2Relationship" name="ref2Relationship" required>
-                  <option value="">Select one&hellip;</option>
-                  <option value="Friend">Friend</option>
-                  <option value="Family">Family member</option>
-                  <option value="Current Coworker">Current coworker</option>
-                  <option value="Former Coworker">Former coworker</option>
-                  <option value="Supervisor">Current or former supervisor</option>
-                  <option value="Colleague">Professional colleague</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="ref2Phone">Phone number <span class="req">*</span></label>
-                <input id="ref2Phone" name="ref2Phone" type="tel" required placeholder="(___) ___-____">
-              </div>
-              <div class="field">
-                <label for="ref2Email">Email address</label>
-                <input id="ref2Email" name="ref2Email" type="email" placeholder="Optional">
-              </div>
-            </div>
-          </div>
+          <div class="ref-card"><h4>Reference 2</h4><div class="form-row"><div class="field"><label for="ref2Name">Full name <span class="req">*</span></label><input id="ref2Name" name="ref2Name" type="text" required placeholder="Full name"></div><div class="field"><label for="ref2Relationship">Relationship to you <span class="req">*</span></label><select id="ref2Relationship" name="ref2Relationship" required><option value="">Select one&hellip;</option><option value="Friend">Friend</option><option value="Family">Family member</option><option value="Current Coworker">Current coworker</option><option value="Former Coworker">Former coworker</option><option value="Supervisor">Current or former supervisor</option><option value="Colleague">Professional colleague</option><option value="Other">Other</option></select></div></div><div class="form-row"><div class="field"><label for="ref2Phone">Phone number <span class="req">*</span></label><input id="ref2Phone" name="ref2Phone" type="tel" required placeholder="(___) ___-____"></div><div class="field"><label for="ref2Email">Email address <span class="req">*</span></label><input id="ref2Email" name="ref2Email" type="email" required placeholder="email@example.com"></div></div></div>
+
+          <div class="ref-card"><h4>Reference 3</h4><div class="form-row"><div class="field"><label for="ref3Name">Full name <span class="req">*</span></label><input id="ref3Name" name="ref3Name" type="text" required placeholder="Full name"></div><div class="field"><label for="ref3Relationship">Relationship to you <span class="req">*</span></label><select id="ref3Relationship" name="ref3Relationship" required><option value="">Select one&hellip;</option><option value="Friend">Friend</option><option value="Family">Family member</option><option value="Current Coworker">Current coworker</option><option value="Former Coworker">Former coworker</option><option value="Supervisor">Current or former supervisor</option><option value="Colleague">Professional colleague</option><option value="Other">Other</option></select></div></div><div class="form-row"><div class="field"><label for="ref3Phone">Phone number <span class="req">*</span></label><input id="ref3Phone" name="ref3Phone" type="tel" required placeholder="(___) ___-____"></div><div class="field"><label for="ref3Email">Email address <span class="req">*</span></label><input id="ref3Email" name="ref3Email" type="email" required placeholder="email@example.com"></div></div></div>
+
+          <div class="ref-card"><h4>Reference 4</h4><div class="form-row"><div class="field"><label for="ref4Name">Full name <span class="req">*</span></label><input id="ref4Name" name="ref4Name" type="text" required placeholder="Full name"></div><div class="field"><label for="ref4Relationship">Relationship to you <span class="req">*</span></label><select id="ref4Relationship" name="ref4Relationship" required><option value="">Select one&hellip;</option><option value="Friend">Friend</option><option value="Family">Family member</option><option value="Current Coworker">Current coworker</option><option value="Former Coworker">Former coworker</option><option value="Supervisor">Current or former supervisor</option><option value="Colleague">Professional colleague</option><option value="Other">Other</option></select></div></div><div class="form-row"><div class="field"><label for="ref4Phone">Phone number <span class="req">*</span></label><input id="ref4Phone" name="ref4Phone" type="tel" required placeholder="(___) ___-____"></div><div class="field"><label for="ref4Email">Email address <span class="req">*</span></label><input id="ref4Email" name="ref4Email" type="email" required placeholder="email@example.com"></div></div></div>
+
+          <div class="ref-card"><h4>Reference 5</h4><div class="form-row"><div class="field"><label for="ref5Name">Full name <span class="req">*</span></label><input id="ref5Name" name="ref5Name" type="text" required placeholder="Full name"></div><div class="field"><label for="ref5Relationship">Relationship to you <span class="req">*</span></label><select id="ref5Relationship" name="ref5Relationship" required><option value="">Select one&hellip;</option><option value="Friend">Friend</option><option value="Family">Family member</option><option value="Current Coworker">Current coworker</option><option value="Former Coworker">Former coworker</option><option value="Supervisor">Current or former supervisor</option><option value="Colleague">Professional colleague</option><option value="Other">Other</option></select></div></div><div class="form-row"><div class="field"><label for="ref5Phone">Phone number <span class="req">*</span></label><input id="ref5Phone" name="ref5Phone" type="tel" required placeholder="(___) ___-____"></div><div class="field"><label for="ref5Email">Email address <span class="req">*</span></label><input id="ref5Email" name="ref5Email" type="email" required placeholder="email@example.com"></div></div></div>
+
+          <div class="ref-card"><h4>Reference 6</h4><div class="form-row"><div class="field"><label for="ref6Name">Full name <span class="req">*</span></label><input id="ref6Name" name="ref6Name" type="text" required placeholder="Full name"></div><div class="field"><label for="ref6Relationship">Relationship to you <span class="req">*</span></label><select id="ref6Relationship" name="ref6Relationship" required><option value="">Select one&hellip;</option><option value="Friend">Friend</option><option value="Family">Family member</option><option value="Current Coworker">Current coworker</option><option value="Former Coworker">Former coworker</option><option value="Supervisor">Current or former supervisor</option><option value="Colleague">Professional colleague</option><option value="Other">Other</option></select></div></div><div class="form-row"><div class="field"><label for="ref6Phone">Phone number <span class="req">*</span></label><input id="ref6Phone" name="ref6Phone" type="tel" required placeholder="(___) ___-____"></div><div class="field"><label for="ref6Email">Email address <span class="req">*</span></label><input id="ref6Email" name="ref6Email" type="email" required placeholder="email@example.com"></div></div></div>
+
+          <div class="ref-card"><h4>Reference 7</h4><div class="form-row"><div class="field"><label for="ref7Name">Full name <span class="req">*</span></label><input id="ref7Name" name="ref7Name" type="text" required placeholder="Full name"></div><div class="field"><label for="ref7Relationship">Relationship to you <span class="req">*</span></label><select id="ref7Relationship" name="ref7Relationship" required><option value="">Select one&hellip;</option><option value="Friend">Friend</option><option value="Family">Family member</option><option value="Current Coworker">Current coworker</option><option value="Former Coworker">Former coworker</option><option value="Supervisor">Current or former supervisor</option><option value="Colleague">Professional colleague</option><option value="Other">Other</option></select></div></div><div class="form-row"><div class="field"><label for="ref7Phone">Phone number <span class="req">*</span></label><input id="ref7Phone" name="ref7Phone" type="tel" required placeholder="(___) ___-____"></div><div class="field"><label for="ref7Email">Email address <span class="req">*</span></label><input id="ref7Email" name="ref7Email" type="email" required placeholder="email@example.com"></div></div></div>
+
+          <div class="ref-card"><h4>Reference 8</h4><div class="form-row"><div class="field"><label for="ref8Name">Full name <span class="req">*</span></label><input id="ref8Name" name="ref8Name" type="text" required placeholder="Full name"></div><div class="field"><label for="ref8Relationship">Relationship to you <span class="req">*</span></label><select id="ref8Relationship" name="ref8Relationship" required><option value="">Select one&hellip;</option><option value="Friend">Friend</option><option value="Family">Family member</option><option value="Current Coworker">Current coworker</option><option value="Former Coworker">Former coworker</option><option value="Supervisor">Current or former supervisor</option><option value="Colleague">Professional colleague</option><option value="Other">Other</option></select></div></div><div class="form-row"><div class="field"><label for="ref8Phone">Phone number <span class="req">*</span></label><input id="ref8Phone" name="ref8Phone" type="tel" required placeholder="(___) ___-____"></div><div class="field"><label for="ref8Email">Email address <span class="req">*</span></label><input id="ref8Email" name="ref8Email" type="email" required placeholder="email@example.com"></div></div></div>
+
+          <div class="ref-card"><h4>Reference 9</h4><div class="form-row"><div class="field"><label for="ref9Name">Full name <span class="req">*</span></label><input id="ref9Name" name="ref9Name" type="text" required placeholder="Full name"></div><div class="field"><label for="ref9Relationship">Relationship to you <span class="req">*</span></label><select id="ref9Relationship" name="ref9Relationship" required><option value="">Select one&hellip;</option><option value="Friend">Friend</option><option value="Family">Family member</option><option value="Current Coworker">Current coworker</option><option value="Former Coworker">Former coworker</option><option value="Supervisor">Current or former supervisor</option><option value="Colleague">Professional colleague</option><option value="Other">Other</option></select></div></div><div class="form-row"><div class="field"><label for="ref9Phone">Phone number <span class="req">*</span></label><input id="ref9Phone" name="ref9Phone" type="tel" required placeholder="(___) ___-____"></div><div class="field"><label for="ref9Email">Email address <span class="req">*</span></label><input id="ref9Email" name="ref9Email" type="email" required placeholder="email@example.com"></div></div></div>
+
+          <div class="ref-card"><h4>Reference 10</h4><div class="form-row"><div class="field"><label for="ref10Name">Full name <span class="req">*</span></label><input id="ref10Name" name="ref10Name" type="text" required placeholder="Full name"></div><div class="field"><label for="ref10Relationship">Relationship to you <span class="req">*</span></label><select id="ref10Relationship" name="ref10Relationship" required><option value="">Select one&hellip;</option><option value="Friend">Friend</option><option value="Family">Family member</option><option value="Current Coworker">Current coworker</option><option value="Former Coworker">Former coworker</option><option value="Supervisor">Current or former supervisor</option><option value="Colleague">Professional colleague</option><option value="Other">Other</option></select></div></div><div class="form-row"><div class="field"><label for="ref10Phone">Phone number <span class="req">*</span></label><input id="ref10Phone" name="ref10Phone" type="tel" required placeholder="(___) ___-____"></div><div class="field"><label for="ref10Email">Email address <span class="req">*</span></label><input id="ref10Email" name="ref10Email" type="email" required placeholder="email@example.com"></div></div></div>
 
           <!-- ATTESTATION -->
           <p class="section-label">Certification &amp; Signature</p>
@@ -351,13 +274,10 @@
 
           <div id="form-error" class="alert alert-error" style="display:none; margin-top: 16px;"></div>
 
-          <button type="submit" class="btn btn-primary btn-block" id="submit-btn" style="margin-top: 24px;">
-            Submit Acceptance Form
-          </button>
+          <button type="submit" class="btn btn-primary btn-block" id="submit-btn" style="margin-top: 24px;">Submit Acceptance Form</button>
           <p class="muted text-center" style="margin-top:14px; font-size:.9rem;">
             Questions? Contact us at <a href="mailto:representativecalby@gmail.com">representativecalby@gmail.com</a> or call <a href="tel:8063195785">(806) 319-5785</a>.
           </p>
-
         </form>
       </div>
     </section>
@@ -371,26 +291,11 @@
             <span class="brand-mark">C</span>
             <span class="brand-name" style="color:#fff;">Cal<span>by</span></span>
           </a>
-          <p style="max-width:36ch; margin-top:14px;">
-            Calby sponsors tuition for approved RN and LVN programs at partner colleges across Texas.
-          </p>
+          <p style="max-width:36ch; margin-top:14px;">Calby sponsors tuition for approved RN and LVN programs at partner colleges across Texas.</p>
         </div>
-        <div>
-          <h4>Program</h4>
-          <p><a href="program.html">Curriculum</a></p>
-          <p><a href="locations.html">Locations</a></p>
-          <p><a href="faq.html">FAQ</a></p>
-        </div>
-        <div>
-          <h4>About</h4>
-          <p><a href="our-story.html">Our Story</a></p>
-          <p><a href="mailto:representativecalby@gmail.com">Contact</a></p>
-        </div>
-        <div>
-          <h4>Apply</h4>
-          <p><a href="index.html#apply">Start Application</a></p>
-          <p><a href="apply.html">Application Form</a></p>
-        </div>
+        <div><h4>Program</h4><p><a href="program.html">Curriculum</a></p><p><a href="locations.html">Locations</a></p><p><a href="faq.html">FAQ</a></p></div>
+        <div><h4>About</h4><p><a href="our-story.html">Our Story</a></p><p><a href="mailto:representativecalby@gmail.com">Contact</a></p></div>
+        <div><h4>Apply</h4><p><a href="index.html#apply">Start Application</a></p><p><a href="apply.html">Application Form</a></p></div>
       </div>
       <div class="footer-bottom">
         <span>&copy; <span id="year"></span> Calby. All rights reserved.</span>
@@ -420,8 +325,7 @@
         p.classList.toggle("active", p.id === "panel-" + tab);
       });
     }
-    const today = new Date().toISOString().split("T")[0];
-    document.getElementById("signDate").value = today;
+    document.getElementById("signDate").value = new Date().toISOString().split("T")[0];
   </script>
 </body>
 </html>
