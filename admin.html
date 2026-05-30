@@ -50,74 +50,84 @@
 
     <!-- KPI cards -->
     <div class="admin-grid">
-      <div class="kpi"><div class="lbl">Total visits</div><div class="num" id="kpi-visits">—</div></div>
-      <div class="kpi"><div class="lbl">Unique visitors</div><div class="num" id="kpi-uniques">—</div></div>
-      <div class="kpi"><div class="lbl">Applications</div><div class="num" id="kpi-apps">—</div></div>
-      <div class="kpi"><div class="lbl">Conversion rate</div><div class="num" id="kpi-conv">—</div></div>
+      <div class="kpi"><div class="lbl">Total visits</div><div class="num" id="kpi-visits">&mdash;</div></div>
+      <div class="kpi"><div class="lbl">Unique visitors</div><div class="num" id="kpi-uniques">&mdash;</div></div>
+      <div class="kpi"><div class="lbl">Applications</div><div class="num" id="kpi-apps">&mdash;</div></div>
+      <div class="kpi"><div class="lbl">Conversion rate</div><div class="num" id="kpi-conv">&mdash;</div></div>
     </div>
 
     <!-- Top pages -->
     <div class="admin-table-wrap">
-      <header><h3>Top pages</h3><span class="muted" id="pages-meta">—</span></header>
-      <table class="admin-table" id="pages-table">
-        <thead><tr><th>Path</th><th>Views</th><th style="width:30%;">Share</th></tr></thead>
-        <tbody></tbody>
-      </table>
+      <header><h3>Top pages</h3><span class="muted" id="pages-meta">&mdash;</span></header>
+      <div class="admin-table-scroll">
+        <table class="admin-table" id="pages-table">
+          <thead><tr><th>Path</th><th>Views</th><th style="width:30%;">Share</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </div>
 
     <!-- Top events / clicks -->
     <div class="admin-table-wrap">
       <header><h3>Top tracked events</h3><span class="muted">CTA clicks, form interactions</span></header>
-      <table class="admin-table" id="events-table">
-        <thead><tr><th>Event</th><th>Count</th><th style="width:30%;">Share</th></tr></thead>
-        <tbody></tbody>
-      </table>
+      <div class="admin-table-scroll">
+        <table class="admin-table" id="events-table">
+          <thead><tr><th>Event</th><th>Count</th><th style="width:30%;">Share</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </div>
 
     <!-- Referrers -->
     <div class="admin-table-wrap">
       <header><h3>Top referrers</h3><span class="muted">Where visitors arrive from</span></header>
-      <table class="admin-table" id="ref-table">
-        <thead><tr><th>Source</th><th>Visits</th><th style="width:30%;">Share</th></tr></thead>
-        <tbody></tbody>
-      </table>
+      <div class="admin-table-scroll">
+        <table class="admin-table" id="ref-table">
+          <thead><tr><th>Source</th><th>Visits</th><th style="width:30%;">Share</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </div>
 
     <!-- Applications -->
     <div class="admin-table-wrap">
-      <header><h3>Applications</h3><span class="muted" id="apps-meta">—</span></header>
-      <table class="admin-table" id="apps-table">
-        <thead>
-          <tr>
-            <th>Submitted</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Track</th>
-            <th>Location</th>
-            <th>ZIP</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+      <header><h3>Applications</h3><span class="muted" id="apps-meta">&mdash;</span></header>
+      <div class="admin-table-scroll">
+        <table class="admin-table" id="apps-table">
+          <thead>
+            <tr>
+              <th>Submitted</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Track</th>
+              <th>Location</th>
+              <th>ZIP</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </div>
 
     <!-- Recent visits (raw) -->
     <div class="admin-table-wrap">
       <header><h3>Recent visits</h3><span class="muted">Most recent 50 events</span></header>
-      <table class="admin-table" id="visits-table">
-        <thead>
-          <tr>
-            <th>Time</th>
-            <th>Type</th>
-            <th>Path / Event</th>
-            <th>Visitor</th>
-            <th>Referrer</th>
-            <th>UTM source</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+      <div class="admin-table-scroll">
+        <table class="admin-table" id="visits-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Type</th>
+              <th>Path / Event</th>
+              <th>Visitor</th>
+              <th>Referrer</th>
+              <th>UTM source</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </div>
 
     <p class="muted" style="font-size:.8rem; text-align:center; margin: 24px 0 60px;">
