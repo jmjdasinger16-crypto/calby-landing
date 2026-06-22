@@ -140,11 +140,14 @@
     .field input:focus, .field select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(11,94,168,0.12); }
     .field input::placeholder { color: var(--color-text-faint); }
     .field input.error, .field select.error { border-color: #c0392b; }
+    .field .error-msg { font-size: var(--text-xs); color: #c0392b; display: none; }
+    .field input.error ~ .error-msg, .field select.error ~ .error-msg { display: block; }
     .submit-btn { width: 100%; height: 56px; border-radius: var(--radius-full); background: var(--color-primary); color: white; font-family: var(--font-display); font-weight: 700; font-size: var(--text-base); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: var(--space-2); transition: background var(--transition), transform var(--transition), box-shadow var(--transition); box-shadow: 0 4px 16px rgba(11,94,168,0.35); margin-top: var(--space-6); }
     .submit-btn:hover { background: var(--color-primary-dark,#083d72); transform: translateY(-2px); }
     .submit-btn:active { transform: translateY(0); }
     .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
     .form-note { text-align: center; font-size: var(--text-xs); color: var(--color-text-faint); margin-top: var(--space-4); }
+    .form-error-banner { display: none; background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c; border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: var(--text-sm); margin-top: var(--space-4); text-align: center; }
     .success-screen { display: none; text-align: center; padding: var(--space-10) var(--space-4); }
     .success-icon { width: 72px; height: 72px; background: var(--color-success-light); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin-inline: auto; margin-bottom: var(--space-5); color: var(--color-success); }
     .success-screen h3 { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800; margin-bottom: var(--space-3); }
@@ -301,7 +304,7 @@
     </div>
   </section>
 
-  <!-- FORM SECTION -->
+  <!-- FORM SECTION — powered by Web3Forms (sends email directly, no CORS issues) -->
   <section class="form-section" id="apply" aria-labelledby="form-title">
     <div class="container">
       <div class="section__header reveal">
@@ -314,48 +317,54 @@
         <h3 class="form-wrap__title">Start Your Application</h3>
         <p class="form-wrap__sub">All fields required. We'll contact you within 24 hours.</p>
 
-        <!-- Native HTML form POSTing to Google — the only reliable method from static HTML -->
-        <form
-          id="signupForm"
-          action="https://docs.google.com/forms/d/e/1FAIpQLSfkZ7eIuxYb6YwYuRKTy5GPwhrEY5B0vx0R5yujeNc8B2m-uA/formResponse"
-          method="POST"
-          target="hidden_iframe"
-          onsubmit="handleSubmit(event)"
-          novalidate
-        >
+        <form id="signupForm" novalidate>
+          <!-- Web3Forms access key — replace with your key from web3forms.com/create -->
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+          <input type="hidden" name="subject" value="New Calby Connect Application" />
+          <input type="hidden" name="from_name" value="Calby Connect Landing Page" />
+          <input type="hidden" name="redirect" value="false" />
+
           <div class="form-row">
             <div class="field">
               <label for="firstName">First Name</label>
-              <input type="text" id="firstName" name="entry.707039515" placeholder="Ahmad" autocomplete="given-name" required />
+              <input type="text" id="firstName" name="First Name" placeholder="Ahmad" autocomplete="given-name" required />
+              <span class="error-msg">First name is required</span>
             </div>
             <div class="field">
               <label for="lastName">Last Name</label>
-              <input type="text" id="lastName" name="entry.1439469122" placeholder="Khan" autocomplete="family-name" required />
+              <input type="text" id="lastName" name="Last Name" placeholder="Khan" autocomplete="family-name" required />
+              <span class="error-msg">Last name is required</span>
             </div>
           </div>
           <div class="field">
             <label for="email">Email Address</label>
-            <input type="email" id="email" name="entry.1734980560" placeholder="ahmad@example.com" autocomplete="email" required />
+            <input type="email" id="email" name="email" placeholder="ahmad@example.com" autocomplete="email" required />
+            <span class="error-msg">A valid email is required</span>
           </div>
           <div class="field">
             <label for="phone">Phone Number (WhatsApp preferred)</label>
-            <input type="tel" id="phone" name="entry.579318000" placeholder="+92 300 0000000" autocomplete="tel" required />
+            <input type="tel" id="phone" name="Phone Number" placeholder="+92 300 0000000" autocomplete="tel" required />
+            <span class="error-msg">Phone number is required</span>
           </div>
           <div class="field">
             <label for="availability">Availability to Start</label>
-            <select id="availability" name="entry.2099266150" required>
+            <select id="availability" name="Availability to Start" required>
               <option value="" disabled selected>Select your availability…</option>
-              <option value="Immediately">Immediately – can start today</option>
-              <option value="Within 1-3 days">Within 1–3 days</option>
+              <option value="Immediately – can start today">Immediately – can start today</option>
+              <option value="Within 1–3 days">Within 1–3 days</option>
               <option value="Within 1 week">Within 1 week</option>
               <option value="Within 2 weeks">Within 2 weeks</option>
               <option value="More than 2 weeks">More than 2 weeks</option>
             </select>
+            <span class="error-msg">Please select your availability</span>
           </div>
           <button type="submit" class="submit-btn" id="submitBtn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             Submit My Application
           </button>
+          <div class="form-error-banner" id="formError">
+            Something went wrong. Please try again or email us directly.
+          </div>
           <p class="form-note">Your information is private and will only be used to contact you about this opportunity.</p>
         </form>
 
@@ -377,42 +386,57 @@
     </div>
   </footer>
 
-  <!-- Google Forms posts into this hidden iframe so the page doesn't navigate away -->
-  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" aria-hidden="true"></iframe>
-
   <script>
-    function handleSubmit(e) {
-      const form = document.getElementById('signupForm');
-      const inputs = form.querySelectorAll('input, select');
+    // Web3Forms submission — sends email directly to your inbox, no CORS issues
+    document.getElementById('signupForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const form = this;
+      const inputs = form.querySelectorAll('input[required], select[required]');
       let valid = true;
 
       inputs.forEach(el => {
         el.classList.remove('error');
-        if (!el.value.trim()) {
+        const isEmpty = !el.value.trim();
+        const isInvalidEmail = el.type === 'email' && el.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);
+        if (isEmpty || isInvalidEmail) {
           el.classList.add('error');
           valid = false;
         }
       });
 
-      if (!valid) {
-        e.preventDefault();
-        return;
-      }
+      if (!valid) return;
 
-      // Disable button to prevent double-submit
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = 'Submitting…';
+      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke-dasharray="60" stroke-dashoffset="60" style="animation:spin 1s linear infinite"><animate attributeName="stroke-dashoffset" values="60;0" dur="1s" repeatCount="indefinite"/></circle></svg> Submitting…';
 
-      // Show success after a short delay (form posts to hidden iframe)
-      setTimeout(function() {
-        form.style.display = 'none';
-        document.getElementById('successScreen').style.display = 'block';
-        document.getElementById('successScreen').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 800);
+      const formData = new FormData(form);
 
-      // Allow native form POST to proceed (no e.preventDefault())
-    }
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          form.style.display = 'none';
+          const success = document.getElementById('successScreen');
+          success.style.display = 'block';
+          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          throw new Error(data.message || 'Submission failed');
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Submit My Application';
+        const errorBanner = document.getElementById('formError');
+        errorBanner.style.display = 'block';
+        errorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
 
     // Scroll reveal
     const revealEls = document.querySelectorAll('.reveal');
