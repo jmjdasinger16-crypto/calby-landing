@@ -1,37 +1,49 @@
 // =============================================================
 // Calby — Google Apps Script Backend  (code.gs)
 // =============================================================
-// Handles two submission types posted from the Calby website:
-//
-//   type: "application"  → written to the "Applications" sheet
-//   type: "acceptance"   → written to the "Acceptances" sheet
-//
-// HOW TO DEPLOY
-// -------------
-// 1. Open script.google.com and paste this file into the editor.
-// 2. Click Deploy → New deployment → Web app.
-// 3. Set "Execute as" = Me, "Who has access" = Anyone.
-// 4. Copy the Web App URL and paste it into config.js on your site:
-//      window.CALBY_CONFIG = { appsScriptUrl: "PASTE_URL_HERE" };
-// 5. Re-deploy (new version) any time you edit this file.
+// Handles:
+//   POST type:"application"    → written to the "Applications" sheet
+//   POST type:"acceptance"     → written to the "Acceptances" sheet
+//   POST type:"calby-connect"  → written to the "Calby Connect" sheet
+//   POST type:"pageview"/"event" → written to the "Visits" sheet
+//   GET  action:"read"         → returns JSON summary for admin dashboard
 // =============================================================
+
 
 var NOTIFICATION_EMAIL = "representativecalby@gmail.com";
 
+
 // -------------------------------------------------------------
-// doPost — entry point for all form submissions
+// doGet — admin dashboard data endpoint
+// -------------------------------------------------------------
+function doGet(e) {
+  var params = (e && e.parameter) || {};
+  if (params.action !== "read") {
+    return jsonOut({ ok: true, message: "Calby Apps Script is alive." });
+  }
+  var days = parseInt(params.days || "0", 10);
+  return jsonOut(readSummary(days));
+}
+
+
+// -------------------------------------------------------------
+// doPost — entry point for all form submissions + visit tracking
 // -------------------------------------------------------------
 function doPost(e) {
   try {
-    var raw     = e.parameter.payload || e.postData.contents;
-    var parsed  = JSON.parse(raw);
-    var type    = parsed.type;
-    var data    = parsed.data;
+    var raw    = e.parameter.payload || e.postData.contents;
+    var parsed = JSON.parse(raw);
+    var type   = parsed.type;
+    var data   = parsed.data;
 
     if (type === "application") {
       handleApplication(data);
     } else if (type === "acceptance") {
       handleAcceptance(data);
+    } else if (type === "calby-connect") {
+      handleCalbyConnect(data);
+    } else if (type === "pageview" || type === "event") {
+      writeVisit(parsed);
     } else {
       throw new Error("Unknown submission type: " + type);
     }
@@ -47,6 +59,74 @@ function doPost(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
 }
+
+
+// =============================================================
+// CALBY CONNECT handler
+// =============================================================
+function handleCalbyConnect(d) {
+  var sheet = getOrCreateSheet_("Calby Connect", [
+    "Timestamp", "First Name", "Last Name", "Email", "Phone", "Availability to Start"
+  ]);
+
+  sheet.appendRow([
+    d.submittedAt  || new Date().toISOString(),
+    d.firstName    || "",
+    d.lastName     || "",
+    d.email        || "",
+    d.phone        || "",
+    d.availability || ""
+  ]);
+
+  MailApp.sendEmail({
+    to:      NOTIFICATION_EMAIL,
+    subject: "🌐 New Calby Connect Application — " + d.firstName + " " + d.lastName,
+    body: [
+      "A new Calby Connect virtual assistant application has been submitted.",
+      "",
+      "Name:         " + d.firstName + " " + d.lastName,
+      "Email:        " + d.email,
+      "Phone:        " + d.phone,
+      "Availability: " + d.availability,
+      "",
+      "Submitted:    " + (d.submittedAt || "")
+    ].join("\n")
+  });
+}
+
+
+// =============================================================
+// VISIT tracker writer
+// =============================================================
+function writeVisit(p) {
+  var sheet = getOrCreateSheet_("Visits", [
+    "timestamp", "type", "name", "path", "title", "referrer", "search",
+    "utm_source", "utm_medium", "utm_campaign",
+    "visitorId", "sessionId", "userAgent", "language", "screen",
+    "label", "href"
+  ]);
+  var utm = p.utm || {};
+  sheet.appendRow([
+    new Date(),
+    p.type       || "",
+    p.name       || "",
+    p.path       || "",
+    p.title      || "",
+    p.referrer   || "",
+    p.search     || "",
+    utm.utm_source   || "",
+    utm.utm_medium   || "",
+    utm.utm_campaign || "",
+    p.visitorId  || "",
+    p.sessionId  || "",
+    p.userAgent  || "",
+    p.language   || "",
+    p.screen     || "",
+    p.label      || "",
+    p.href       || ""
+  ]);
+}
+
 
 // =============================================================
 // APPLICATION handler
@@ -68,21 +148,21 @@ function handleApplication(d) {
   }
 
   sheet.appendRow([
-    d.submittedAt        || new Date().toISOString(),
-    d.firstName          || "",
-    d.lastName           || "",
-    d.email              || "",
-    d.phone              || "",
-    d.city               || "",
-    d.state              || "",
-    d.zip                || "",
-    d.programInterest    || "",
-    d.currentlyEmployed  || "",
-    d.employer           || "",
-    d.educationLevel     || "",
-    d.howDidYouHear      || "",
-    d.message            || "",
-    d.consent            ? "Yes" : "No"
+    d.submittedAt       || new Date().toISOString(),
+    d.firstName         || "",
+    d.lastName          || "",
+    d.email             || "",
+    d.phone             || "",
+    d.city              || "",
+    d.state             || "",
+    d.zip               || "",
+    d.programInterest   || "",
+    d.currentlyEmployed || "",
+    d.employer          || "",
+    d.educationLevel    || "",
+    d.howDidYouHear     || "",
+    d.message           || "",
+    d.consent ? "Yes" : "No"
   ]);
 
   MailApp.sendEmail({
@@ -103,6 +183,7 @@ function handleApplication(d) {
   });
 }
 
+
 // =============================================================
 // ACCEPTANCE handler
 // =============================================================
@@ -113,14 +194,11 @@ function handleAcceptance(d) {
   if (!sheet) {
     sheet = ss.insertSheet("Acceptances");
     sheet.appendRow([
-      // ── Applicant ──────────────────────────────────────────
       "Timestamp", "First Name", "Last Name", "Email", "Phone",
       "Mailing Address", "Institution", "Program", "Start Date",
-      // ── Payout ─────────────────────────────────────────────
       "Payout Method",
       "Check Payee", "Check Address",
       "Bank Name", "Account Holder", "Routing Number", "Account Number", "Account Type",
-      // ── References (Name / Relationship / Phone / Email / Address) ──
       "Ref 1 Name",  "Ref 1 Relationship",  "Ref 1 Phone",  "Ref 1 Email",  "Ref 1 Address",
       "Ref 2 Name",  "Ref 2 Relationship",  "Ref 2 Phone",  "Ref 2 Email",  "Ref 2 Address",
       "Ref 3 Name",  "Ref 3 Relationship",  "Ref 3 Phone",  "Ref 3 Email",  "Ref 3 Address",
@@ -131,7 +209,6 @@ function handleAcceptance(d) {
       "Ref 8 Name",  "Ref 8 Relationship",  "Ref 8 Phone",  "Ref 8 Email",  "Ref 8 Address",
       "Ref 9 Name",  "Ref 9 Relationship",  "Ref 9 Phone",  "Ref 9 Email",  "Ref 9 Address",
       "Ref 10 Name", "Ref 10 Relationship", "Ref 10 Phone", "Ref 10 Email", "Ref 10 Address",
-      // ── Signature ──────────────────────────────────────────
       "E-Signature", "Sign Date",
       "Certified", "Terms Agreed", "Contact Consent"
     ]);
@@ -140,37 +217,33 @@ function handleAcceptance(d) {
   }
 
   sheet.appendRow([
-    // Applicant
-    d.submittedAt        || new Date().toISOString(),
-    d.firstName          || "",
-    d.lastName           || "",
-    d.email              || "",
-    d.phone              || "",
-    d.mailingAddress     || "",
-    d.institution        || "",
-    d.program            || "",
-    d.startDate          || "",
-    // Payout
-    d.payoutMethod       || "",
-    d.checkPayee         || "",
-    d.checkAddress       || "",
-    d.bankName           || "",
-    d.accountHolder      || "",
-    d.routingNumber      || "",
-    d.accountNumber      || "",
-    d.accountType        || "",
-    // References
+    d.submittedAt    || new Date().toISOString(),
+    d.firstName      || "",
+    d.lastName       || "",
+    d.email          || "",
+    d.phone          || "",
+    d.mailingAddress || "",
+    d.institution    || "",
+    d.program        || "",
+    d.startDate      || "",
+    d.payoutMethod   || "",
+    d.checkPayee     || "",
+    d.checkAddress   || "",
+    d.bankName       || "",
+    d.accountHolder  || "",
+    d.routingNumber  || "",
+    d.accountNumber  || "",
+    d.accountType    || "",
     d.ref1Name  || "", d.ref1Relationship  || "", d.ref1Phone  || "", d.ref1Email  || "", d.ref1Address  || "",
     d.ref2Name  || "", d.ref2Relationship  || "", d.ref2Phone  || "", d.ref2Email  || "", d.ref2Address  || "",
     d.ref3Name  || "", d.ref3Relationship  || "", d.ref3Phone  || "", d.ref3Email  || "", d.ref3Address  || "",
     d.ref4Name  || "", d.ref4Relationship  || "", d.ref4Phone  || "", d.ref4Email  || "", d.ref4Address  || "",
     d.ref5Name  || "", d.ref5Relationship  || "", d.ref5Phone  || "", d.ref5Email  || "", d.ref5Address  || "",
     d.ref6Name  || "", d.ref6Relationship  || "", d.ref6Phone  || "", d.ref6Email  || "", d.ref6Address  || "",
-    d.ref7Name  || "", d.ref7Relationship  || "", d.ref7Phone  || "", d.ref7Email  || "", d.ref7Address  || "",
+    d.ref7Name  || "", d.ref7Relationship  || "", d.ref7Phone  || "", d.ref7Address  || "",
     d.ref8Name  || "", d.ref8Relationship  || "", d.ref8Phone  || "", d.ref8Email  || "", d.ref8Address  || "",
     d.ref9Name  || "", d.ref9Relationship  || "", d.ref9Phone  || "", d.ref9Email  || "", d.ref9Address  || "",
     d.ref10Name || "", d.ref10Relationship || "", d.ref10Phone || "", d.ref10Email || "", d.ref10Address || "",
-    // Signature & consent
     d.eSignature     || "",
     d.signDate       || "",
     d.certify        ? "Yes" : "No",
@@ -201,17 +274,123 @@ function handleAcceptance(d) {
   });
 }
 
+
+// =============================================================
+// READ — admin dashboard summary
+// =============================================================
+function readSummary(days) {
+  var visits   = readSheet_("Visits");
+  var apps     = readSheet_("Applications");
+  var connects = readSheet_("Calby Connect");
+
+  var cutoff = days > 0 ? new Date(Date.now() - days * 24 * 60 * 60 * 1000) : null;
+
+  function within(row) {
+    if (!cutoff) return true;
+    var t = new Date(row.timestamp || row.submittedAt || row.Timestamp);
+    return !isNaN(t.getTime()) && t >= cutoff;
+  }
+
+  var v = visits.filter(within).map(function(r) {
+    return {
+      timestamp: toIso(r.timestamp),
+      type:      r.type,
+      name:      r.name,
+      path:      r.path,
+      title:     r.title,
+      referrer:  r.referrer,
+      utm: {
+        utm_source:   r.utm_source,
+        utm_medium:   r.utm_medium,
+        utm_campaign: r.utm_campaign
+      },
+      visitorId: r.visitorId,
+      sessionId: r.sessionId,
+      label:     r.label,
+      href:      r.href
+    };
+  });
+
+  var a = apps.filter(within).map(function(r) {
+    return {
+      submittedAt: toIso(r.Timestamp || r.submittedAt),
+      firstName:   r["First Name"]    || r.firstName   || "",
+      lastName:    r["Last Name"]     || r.lastName    || "",
+      email:       r.Email            || r.email       || "",
+      phone:       r.Phone            || r.phone       || "",
+      track:       r["Program Interest"] || r.track    || "",
+      location:    [r.City || "", r.State || ""].filter(Boolean).join(", ") || r.location || "",
+      zip:         r.ZIP              || r.zip         || ""
+    };
+  });
+
+  var c = connects.filter(within).map(function(r) {
+    return {
+      submittedAt:  toIso(r.Timestamp || r.submittedAt),
+      firstName:    r["First Name"]          || r.firstName    || "",
+      lastName:     r["Last Name"]           || r.lastName     || "",
+      email:        r.Email                  || r.email        || "",
+      phone:        r.Phone                  || r.phone        || "",
+      availability: r["Availability to Start"] || r.availability || ""
+    };
+  });
+
+  return { ok: true, visits: v, applications: a, calbyConnect: c };
+}
+
+
 // =============================================================
 // Helpers
 // =============================================================
+function getOrCreateSheet_(name, headers) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var s  = ss.getSheetByName(name);
+  if (!s) {
+    s = ss.insertSheet(name);
+    s.appendRow(headers);
+    s.setFrozenRows(1);
+    formatHeader(s);
+  } else if (s.getLastRow() === 0) {
+    s.appendRow(headers);
+    s.setFrozenRows(1);
+  }
+  return s;
+}
 
-/**
- * Bold + background-color the header row of a sheet.
- */
+
+function readSheet_(name) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var s  = ss.getSheetByName(name);
+  if (!s || s.getLastRow() < 2) return [];
+  var values  = s.getDataRange().getValues();
+  var headers = values.shift();
+  return values.map(function(row) {
+    var obj = {};
+    headers.forEach(function(h, i) { obj[h] = row[i]; });
+    return obj;
+  });
+}
+
+
+function toIso(v) {
+  if (!v) return "";
+  if (v instanceof Date) return v.toISOString();
+  var d = new Date(v);
+  return isNaN(d.getTime()) ? String(v) : d.toISOString();
+}
+
+
+function jsonOut(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+
 function formatHeader(sheet) {
   var header = sheet.getRange(1, 1, 1, sheet.getLastColumn());
   header.setFontWeight("bold");
   header.setBackground("#01696f");
   header.setFontColor("#ffffff");
-  sheet.setColumnWidth(1, 180); // Timestamp column wider
+  sheet.setColumnWidth(1, 180);
 }
