@@ -304,7 +304,7 @@
     </div>
   </section>
 
-  <!-- FORM SECTION — powered by Web3Forms (sends email directly, no CORS issues) -->
+  <!-- FORM SECTION — powered by Web3Forms -->
   <section class="form-section" id="apply" aria-labelledby="form-title">
     <div class="container">
       <div class="section__header reveal">
@@ -318,8 +318,7 @@
         <p class="form-wrap__sub">All fields required. We'll contact you within 24 hours.</p>
 
         <form id="signupForm" novalidate>
-          <!-- Web3Forms access key — replace with your key from web3forms.com/create -->
-          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+          <input type="hidden" name="access_key" value="962ad7b4-92bf-4191-8407-f61d92d4824a" />
           <input type="hidden" name="subject" value="New Calby Connect Application" />
           <input type="hidden" name="from_name" value="Calby Connect Landing Page" />
           <input type="hidden" name="redirect" value="false" />
@@ -350,8 +349,8 @@
             <label for="availability">Availability to Start</label>
             <select id="availability" name="Availability to Start" required>
               <option value="" disabled selected>Select your availability…</option>
-              <option value="Immediately – can start today">Immediately – can start today</option>
-              <option value="Within 1–3 days">Within 1–3 days</option>
+              <option value="Immediately - can start today">Immediately – can start today</option>
+              <option value="Within 1-3 days">Within 1–3 days</option>
               <option value="Within 1 week">Within 1 week</option>
               <option value="Within 2 weeks">Within 2 weeks</option>
               <option value="More than 2 weeks">More than 2 weeks</option>
@@ -387,7 +386,6 @@
   </footer>
 
   <script>
-    // Web3Forms submission — sends email directly to your inbox, no CORS issues
     document.getElementById('signupForm').addEventListener('submit', async function(e) {
       e.preventDefault();
 
@@ -409,7 +407,7 @@
 
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke-dasharray="60" stroke-dashoffset="60" style="animation:spin 1s linear infinite"><animate attributeName="stroke-dashoffset" values="60;0" dur="1s" repeatCount="indefinite"/></circle></svg> Submitting…';
+      btn.textContent = 'Submitting…';
 
       const formData = new FormData(form);
 
