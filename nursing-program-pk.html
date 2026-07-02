@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Nursing Program — Apply Today | Calby Learning</title>
+  <meta name="description" content="Calby Learning is opening applications for a low-cost Online Nursing Program. Application fee: 1,500 PKR. U.S. work visa sponsorship pathway available for qualified candidates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .hero-nursing {
+      background:
+        linear-gradient(135deg, rgba(14,59,67,.92) 0%, rgba(31,107,117,.78) 60%, rgba(14,59,67,.95) 100%),
+        radial-gradient(circle at 70% 30%, #1f6b75, #0e3b43);
+      color: #fff;
+      padding: 96px 0 112px;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+    }
+    .hero-nursing::before {
+      content: "🩺";
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(7rem, 14vw, 13rem);
+      opacity: .08;
+      pointer-events: none;
+      user-select: none;
+    }
+    .hero-nursing::after {
+      content: "";
+      position: absolute;
+      right: -100px; bottom: -100px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(201,169,106,.22), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-nursing h1 { color: #fff; max-width: 18ch; }
+    .hero-nursing h1 em {
+      font-style: normal;
+      color: var(--brand-warm);
+      border-bottom: 3px solid var(--brand-warm);
+      padding-bottom: 4px;
+    }
+    .hero-nursing .hero-lede {
+      font-size: 1.15rem;
+      max-width: 58ch;
+      color: rgba(255,255,255,.9);
+      margin-bottom: 10px;
+    }
+    .hero-nursing .fee-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,169,106,.18);
+      border: 1.5px solid var(--brand-warm);
+      color: var(--brand-warm);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 18px 0 28px;
+      letter-spacing: .3px;
+    }
+    .hero-nursing .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-nursing .no-edu {
+      margin-top: 22px;
+      font-size: .9rem;
+      color: rgba(255,255,255,.7);
+      letter-spacing: .5px;
+    }
+    .hero-nursing .no-edu strong { color: var(--brand-warm); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 700px) { .why-grid { grid-template-columns: 1fr; } }
+    .why-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .why-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .why-check {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      background: var(--brand-deep);
+      color: var(--brand-warm);
+      display: grid; place-items: center;
+      border-radius: var(--radius);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .why-card h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .why-card p  { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+    .visa-strip {
+      background: var(--paper-cream);
+      border-top: 3px solid var(--brand-warm);
+      border-bottom: 1px solid var(--rule);
+      padding: 36px 0;
+    }
+    .visa-strip-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .visa-flag { font-size: 2.6rem; line-height: 1; flex-shrink: 0; }
+    .visa-strip h3 { margin-bottom: 6px; font-size: 1.25rem; }
+    .visa-strip p  { margin: 0; color: var(--ink-soft); font-size: .97rem; max-width: 70ch; }
+    .contact-bar { background: var(--brand-deep); color: #fff; padding: 44px 0; }
+    .contact-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      text-align: center;
+    }
+    .contact-item { display: flex; align-items: center; gap: 10px; font-size: 1rem; }
+    .contact-item .icon-circle {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: rgba(201,169,106,.18);
+      border: 1.5px solid var(--brand-warm);
+      display: grid; place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item .label { font-size: .78rem; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+    .contact-item .value a { color: var(--brand-warm); text-decoration: none; font-weight: 600; }
+    .contact-item .value a:hover { text-decoration: underline; }
+    .contact-item .value { color: #fff; font-weight: 600; }
+    .bg-brand { background: var(--brand-deep); color: #fff; }
+    .bg-brand h2 { color: #fff; }
+    .section-eyebrow.light { color: rgba(201,169,106,.9); }
+    .bg-brand .fine { color: rgba(255,255,255,.6); font-size: .9rem; margin-top: 14px; }
+    .bg-brand .fine a { color: rgba(255,255,255,.75); }
+    .btn-lg { padding: 16px 32px; font-size: 1.05rem; }
+    @media (max-width: 640px) {
+      .visa-strip-inner { flex-direction: column; }
+      .hero-nursing { padding: 64px 0 80px; }
+    }
+    .footer-support { text-align:center; padding:16px 0 0; color:rgba(255,255,255,.55); font-size:.88rem; }
+    .footer-support a { color:var(--brand-warm); }
+    .footer-copy { text-align:center; padding:14px 0 0; color:rgba(255,255,255,.35); font-size:.82rem; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to main content</a>
+
+  <div class="announce">
+    Online Nursing Program &mdash; <strong>Application Fee: Only 1,500 PKR.</strong> No prior education required to apply!
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">C</span>
+          <span class="brand-name">Cal<span>by</span></span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="program.html">Program</a></li>
+          <li><a href="rn-program.html">RN</a></li>
+          <li><a href="lvn-program.html">LVN</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+        <a class="nav-cta" href="nursing-program-pk-apply.html" data-track="nav-apply-pk">Apply Now</a>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero-nursing">
+      <div class="container">
+        <span class="section-eyebrow" style="color:var(--brand-warm); margin-bottom:14px;">Calby Learning &mdash; Special Announcement</span>
+        <h1>Your nursing career <em>could start here</em>. 🇺🇸🩺</h1>
+        <p class="hero-lede">
+          Calby Learning is excited to announce a special opportunity for aspiring nurses! We're opening applications for a low-cost entry into our <strong>Online Nursing Program</strong>, designed to help students begin a pathway toward a healthcare career.
+        </p>
+        <div class="fee-badge">✨ Application Fee: Only 1,500 PKR</div>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="nursing-program-pk-apply.html" data-track="hero-apply-pk">Apply Now &mdash; 1,500 PKR</a>
+          <a class="btn btn-ghost" href="#why-apply" data-track="hero-why">See Why Apply</a>
+        </div>
+        <p class="no-edu"><strong>No prior education required</strong> to apply.</p>
+      </div>
+    </section>
+
+    <div class="visa-strip">
+      <div class="container">
+        <div class="visa-strip-inner">
+          <div class="visa-flag">🇺🇸</div>
+          <div>
+            <h3>U.S. Employment Pathway Opportunity</h3>
+            <p>If selected, qualified candidates may have opportunities to pursue employment pathways that include <strong>U.S. work visa sponsorship</strong>, subject to program requirements, employer participation, and immigration laws.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="why-apply">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Why Apply</span>
+          <h2>A meaningful step toward your healthcare future.</h2>
+          <p>We've designed this program to remove the barriers that keep talented, motivated people out of nursing.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-check">✅</div>
+            <div>
+              <h3>Affordable application process</h3>
+              <p>Our application fee is only 1,500 PKR — a truly accessible entry point for anyone serious about a healthcare career.</p>
+            </div>
+          </div>
+          <div class="why-card">
+            <div class="why-check">📱</div>
+            <div>
+              <h3>Online nursing education pathway</h3>
+              <p>Study from wherever you are. Our online format is built around your schedule, not the other way around.</p>
+            </div>
+          </div>
+          <div class="why-card">
+            <div class="why-check">🏥</div>
+            <div>
+              <h3>Rewarding healthcare career</h3>
+              <p>Nursing is one of the most in-demand, stable, and meaningful careers in the world. This is your first step.</p>
+            </div>
+          </div>
+          <div class="why-card">
+            <div class="why-check">🤝</div>
+            <div>
+              <h3>Guidance throughout enrollment</h3>
+              <p>You won't navigate this alone. Our team provides support at every stage — from application to enrollment and beyond.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-cream">
+      <div class="container grid-2" style="align-items:start;">
+        <div>
+          <span class="section-eyebrow">How it works</span>
+          <h2>From application to your nursing pathway.</h2>
+          <p>The process is straightforward. Submit your application, complete your fee payment, and our team will reach out within 5 business days to guide you through the next steps.</p>
+          <blockquote style="border-left:4px solid var(--brand-warm); padding:16px 20px; background:var(--paper-cream); border-radius:var(--radius); margin-top:24px;">
+            <p style="font-family:var(--serif); font-size:1.15rem; color:var(--brand-deep); margin:0;">&ldquo;Don&rsquo;t let your current situation define your future. This could be the opportunity you&rsquo;ve been waiting for.&rdquo;</p>
+          </blockquote>
+        </div>
+        <div>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <div class="week">Step 1 &middot; Today</div>
+              <h4>Pay the application fee</h4>
+              <p>Complete the secure 1,500 PKR payment through our Stripe link to unlock the application form.</p>
+            </li>
+            <li class="timeline-item">
+              <div class="week">Step 2 &middot; Minutes after payment</div>
+              <h4>Fill out your application</h4>
+              <p>Answer a few short questions about yourself and your goals. The form takes about 5 minutes.</p>
+            </li>
+            <li class="timeline-item">
+              <div class="week">Step 3 &middot; Within 5 business days</div>
+              <h4>Admissions review</h4>
+              <p>Our team reviews your application and contacts you via email or WhatsApp with next steps.</p>
+            </li>
+            <li class="timeline-item">
+              <div class="week">Step 4 &middot; Program start</div>
+              <h4>Begin your nursing education</h4>
+              <p>Qualified and selected candidates begin their online nursing education pathway with full guidance from Calby.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="contact-bar">
+      <div class="container">
+        <div class="contact-bar-inner">
+          <div class="contact-item">
+            <div class="icon-circle">📞</div>
+            <div>
+              <div class="label">WhatsApp / Call</div>
+              <div class="value"><a href="tel:+18063195785">+1 (806) 319-5785</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="icon-circle">📧</div>
+            <div>
+              <div class="label">Email</div>
+              <div class="value"><a href="mailto:representativecalby@gmail.com">representativecalby@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="icon-circle">🌐</div>
+            <div>
+              <div class="label">Apply Online</div>
+              <div class="value"><a href="nursing-program-pk-apply.html">Apply Today</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="apply" class="bg-brand">
+      <div class="container text-center">
+        <span class="section-eyebrow light">Ready to take the first step?</span>
+        <h2>Apply for our Online Nursing Program &mdash; 1,500 PKR.</h2>
+        <p style="color:rgba(255,255,255,.85); max-width:56ch; margin:0 auto 24px;">No prior education required. Our team will guide you every step of the way toward a brighter future with Calby Learning.</p>
+        <a class="btn btn-primary btn-lg" href="nursing-program-pk-apply.html" data-track="cta-apply-pk">Start Application &mdash; 1,500 PKR</a>
+        <p class="fine">Secure payment via Stripe. Questions? <a href="mailto:representativecalby@gmail.com">Email us</a> or <a href="tel:+18063195785">WhatsApp us</a>.</p>
+        <p class="fine" style="margin-top:8px; font-size:.8rem; color:rgba(255,255,255,.45);">Employment pathways including U.S. work visa sponsorship are subject to program requirements, employer participation, and immigration laws.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark">C</span>
+            <span class="brand-name" style="color:#fff;">Cal<span>by</span></span>
+          </a>
+          <p class="muted small" style="margin-top:14px;">Calby Learning &mdash; Online Nursing Program with U.S. employment pathway opportunities.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <ul style="list-style:none;padding:0;margin:0;">
+            <li style="margin-bottom:8px;"><a href="index.html">Home</a></li>
+            <li style="margin-bottom:8px;"><a href="program.html">Program</a></li>
+            <li style="margin-bottom:8px;"><a href="rn-program.html">RN Program</a></li>
+            <li style="margin-bottom:8px;"><a href="lvn-program.html">LVN Program</a></li>
+            <li style="margin-bottom:8px;"><a href="admissions.html">Admissions</a></li>
+            <li style="margin-bottom:8px;"><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer navigation 2">
+          <ul style="list-style:none;padding:0;margin:0;">
+            <li style="margin-bottom:8px;"><a href="our-story.html">Our Story</a></li>
+            <li style="margin-bottom:8px;"><a href="disclaimer.html">Disclaimer</a></li>
+            <li style="margin-bottom:8px;"><a href="nursing-program-pk-apply.html">Apply Now</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-support">Need help? <strong>WhatsApp/Call:</strong> <a href="tel:+18063195785">+1 (806) 319-5785</a> &nbsp;|&nbsp; <a href="mailto:representativecalby@gmail.com">representativecalby@gmail.com</a></p>
+      <p class="footer-copy">&copy; 2026 Calby Learning. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/nav.js"></script>
+  <script src="/js/tracker.js" defer></script>
+</body>
+</html>
