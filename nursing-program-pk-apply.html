@@ -1,22 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Online Nursing Program Application | Calby Learning</title>
-  <meta name="description" content="Apply for Calby Learning's Online Nursing Program. Application fee: 1,500 PKR. No prior education required.">
+  <title>آن لائن نرسنگ پروگرام درخواست | Calby Learning</title>
+  <meta name="description" content="Calby Learning کے آن لائن نرسنگ پروگرام کے لیے درخواست دیں۔ درخواست فیس: صرف 1,500 روپے۔ کوئی پیشگی تعلیم ضروری نہیں۔">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <style>
+    /* RTL overrides */
+    body { direction: rtl; text-align: right; font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif; }
+    .nav, .nav-links, .footer-grid { direction: rtl; }
+    .brand { flex-direction: row-reverse; }
+    .brand-mark { margin-left: 0; margin-right: 0; }
+    .form-row { direction: rtl; }
+    .field label { display: block; text-align: right; }
+    input, select, textarea { text-align: right; direction: rtl; }
+    .checkbox-row { flex-direction: row-reverse; gap: 10px; }
+    .checkbox-row input { margin-left: 0; margin-right: 0; flex-shrink: 0; }
+    .alert { text-align: right; }
+    .btn { font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif; }
+    .breadcrumb { text-align: right; }
+    .page-header h1 { font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif; font-size: 2rem; line-height: 1.6; }
+    .page-header p  { font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif; line-height: 2; }
     .footer-support { text-align:center; padding:16px 0 0; color:rgba(255,255,255,.55); font-size:.88rem; }
     .footer-support a { color:var(--brand-warm); }
     .footer-copy { text-align:center; padding:14px 0 0; color:rgba(255,255,255,.35); font-size:.82rem; }
+    h2, h3, h4 { font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif; line-height: 1.8; }
+    p, li, span, label { font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif; line-height: 2; }
+    .lock-screen p, .lock-screen h2 { text-align: center; }
+    .lock-screen { text-align: center; }
+    .icon-lock { font-size: 2.5rem; margin-bottom: 12px; }
+    .text-center { text-align: center; }
+    /* Keep nav LTR for brand logo readability */
+    .nav-links a, .nav-cta { font-family: 'Inter', sans-serif; }
+    .brand-name { font-family: 'Inter', sans-serif; }
   </style>
 </head>
 <body>
-  <a href="#main" class="skip">Skip to main content</a>
+  <a href="#main" class="skip">مواد پر جائیں</a>
 
   <header class="site-header">
     <div class="container">
@@ -26,14 +50,14 @@
           <span class="brand-name">Cal<span>by</span></span>
         </a>
         <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="program.html">Program</a></li>
-          <li><a href="nursing-program-pk.html">Nursing Program</a></li>
-          <li><a href="admissions.html">Admissions</a></li>
-          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="index.html">ہوم</a></li>
+          <li><a href="program.html">پروگرام</a></li>
+          <li><a href="nursing-program-pk.html">نرسنگ پروگرام</a></li>
+          <li><a href="admissions.html">داخلہ</a></li>
+          <li><a href="faq.html">سوالات</a></li>
         </ul>
-        <a class="nav-cta" href="nursing-program-pk.html" data-track="nav-back-pk">Program Info</a>
-        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <a class="nav-cta" href="nursing-program-pk.html" data-track="nav-back-pk">پروگرام کی معلومات</a>
+        <button class="nav-toggle" aria-label="مینو کھولیں" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -41,168 +65,170 @@
   <main id="main">
     <header class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a href="nursing-program-pk.html">Online Nursing Program</a> / Application Form</div>
-        <h1>Your application. 🩺</h1>
-        <p>Welcome &mdash; thank you for taking the first step. Complete the 1,500 PKR fee to unlock and submit your application. Our team will respond within 5 business days.</p>
+        <div class="breadcrumb"><a href="nursing-program-pk.html">آن لائن نرسنگ پروگرام</a> / درخواست فارم</div>
+        <h1>آپ کی درخواست 🩺</h1>
+        <p>خوش آمدید &mdash; پہلا قدم اٹھانے کا شکریہ۔ درخواست فارم کھولنے کے لیے 1,500 روپے کی فیس ادا کریں۔ ہماری ٹیم 5 کاروباری دنوں میں جواب دے گی۔</p>
       </div>
     </header>
 
     <section>
       <div class="container">
 
+        <!-- Payment gate (shown when ?paid=1 is NOT in URL) -->
         <div id="lock" class="form-card lock-screen" style="display:none;">
           <div class="icon-lock">🔒</div>
-          <h2 style="margin-bottom:8px;">Application unlocks after payment</h2>
-          <p class="muted">The application form is unlocked after you complete the 1,500 PKR admission fee through our secure Stripe link. This keeps applications focused on serious candidates.</p>
+          <h2 style="margin-bottom:8px;">ادائیگی کے بعد درخواست کھلے گی</h2>
+          <p class="muted">درخواست فارم صرف اس وقت کھلتا ہے جب آپ محفوظ Stripe لنک کے ذریعے 1,500 روپے کی داخلہ فیس ادا کریں۔ یہ یقینی بناتا ہے کہ صرف سنجیدہ امیدوار درخواست دیں۔</p>
           <p style="margin-top:22px;">
-            <a class="btn btn-dark" href="https://buy.stripe.com/7sY7sK8Ym3443ca0FJ6sw03" target="_blank" rel="noopener noreferrer" data-track="apply-pk-locked-stripe-cta" id="stripe-cta-pk">Pay 1,500 PKR &amp; Apply</a>
+            <a class="btn btn-dark" href="https://buy.stripe.com/7sY7sK8Ym3443ca0FJ6sw03" target="_blank" rel="noopener noreferrer" data-track="apply-pk-locked-stripe-cta" id="stripe-cta-pk">1,500 روپے ادا کریں اور درخواست دیں</a>
           </p>
           <p class="muted" style="margin-top:14px; font-size:.9rem;">
-            Already paid but landed here without the redirect?
-            <a href="nursing-program-pk-apply.html?paid=1">Click here to open the form</a>.
+            کیا آپ نے ادائیگی کر دی ہے لیکن فارم نہیں کھلا؟
+            <a href="nursing-program-pk-apply.html?paid=1">یہاں کلک کریں</a>
           </p>
         </div>
 
+        <!-- Application form (shown when ?paid=1 is present) -->
         <form id="nursing-pk-form" class="form-card" style="display:none;" novalidate>
 
           <div class="alert alert-success" style="margin-bottom:24px;">
-            Payment confirmed. Please complete your application below &mdash; this is the last step.
+            ✅ ادائیگی کی تصدیق ہو گئی۔ براہ کرم نیچے اپنی درخواست مکمل کریں &mdash; یہ آخری مرحلہ ہے۔
           </div>
 
-          <h2 style="margin-bottom:6px;">About you</h2>
-          <p class="muted" style="margin-top:0; margin-bottom:18px;">Required fields are marked <span style="color:var(--danger);">*</span></p>
+          <h2 style="margin-bottom:6px;">آپ کے بارے میں</h2>
+          <p class="muted" style="margin-top:0; margin-bottom:18px;">لازمی خانے <span style="color:var(--danger);">*</span> سے نشان زد ہیں</p>
 
           <div class="form-row">
             <div class="field">
-              <label for="firstName">First name <span class="req">*</span></label>
-              <input id="firstName" name="firstName" type="text" required autocomplete="given-name">
+              <label for="firstName">پہلا نام <span class="req">*</span></label>
+              <input id="firstName" name="firstName" type="text" required autocomplete="given-name" placeholder="مثلاً: احمد">
             </div>
             <div class="field">
-              <label for="lastName">Last name <span class="req">*</span></label>
-              <input id="lastName" name="lastName" type="text" required autocomplete="family-name">
+              <label for="lastName">خاندانی نام <span class="req">*</span></label>
+              <input id="lastName" name="lastName" type="text" required autocomplete="family-name" placeholder="مثلاً: خان">
             </div>
           </div>
 
           <div class="form-row">
             <div class="field">
-              <label for="email">Email <span class="req">*</span></label>
-              <input id="email" name="email" type="email" required autocomplete="email">
+              <label for="email">ای میل <span class="req">*</span></label>
+              <input id="email" name="email" type="email" required autocomplete="email" placeholder="example@email.com">
             </div>
             <div class="field">
-              <label for="phone">WhatsApp / Phone <span class="req">*</span></label>
+              <label for="phone">واٹس ایپ / فون <span class="req">*</span></label>
               <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+92 ___ _______">
             </div>
           </div>
 
           <div class="form-row">
             <div class="field">
-              <label for="dob">Date of birth <span class="req">*</span></label>
+              <label for="dob">تاریخ پیدائش <span class="req">*</span></label>
               <input id="dob" name="dob" type="date" required>
             </div>
             <div class="field">
-              <label for="country">Country of residence <span class="req">*</span></label>
+              <label for="country">رہائشی ملک <span class="req">*</span></label>
               <select id="country" name="country" required>
-                <option value="">Select one&hellip;</option>
-                <option value="Pakistan">Pakistan</option>
-                <option value="India">India</option>
-                <option value="Bangladesh">Bangladesh</option>
-                <option value="Other">Other</option>
+                <option value="">ایک منتخب کریں&hellip;</option>
+                <option value="Pakistan">پاکستان</option>
+                <option value="India">بھارت</option>
+                <option value="Bangladesh">بنگلہ دیش</option>
+                <option value="Other">دیگر</option>
               </select>
             </div>
           </div>
 
           <div class="form-row single">
             <div class="field">
-              <label for="address">City &amp; Province / State <span class="req">*</span></label>
-              <input id="address" name="address" type="text" required placeholder="e.g. Lahore, Punjab">
+              <label for="address">شہر اور صوبہ <span class="req">*</span></label>
+              <input id="address" name="address" type="text" required placeholder="مثلاً: لاہور، پنجاب">
             </div>
           </div>
 
-          <h2 style="margin-top:30px; margin-bottom:18px;">Program &amp; Background</h2>
+          <h2 style="margin-top:30px; margin-bottom:18px;">پروگرام اور تعلیمی پس منظر</h2>
 
           <div class="form-row">
             <div class="field">
-              <label for="education">Highest education completed <span class="req">*</span></label>
+              <label for="education">سب سے زیادہ تعلیم <span class="req">*</span></label>
               <select id="education" name="education" required>
-                <option value="">Select one&hellip;</option>
-                <option value="Middle School">Middle school (grade 8 or below)</option>
-                <option value="Matric / Grade 10">Matric / Grade 10</option>
-                <option value="Intermediate / Grade 12">Intermediate / Grade 12 (F.Sc / F.A)</option>
-                <option value="Bachelor degree">Bachelor's degree or equivalent</option>
-                <option value="Master degree">Master's degree or higher</option>
-                <option value="No formal education">No formal education</option>
+                <option value="">ایک منتخب کریں&hellip;</option>
+                <option value="Middle School">مڈل (آٹھویں جماعت یا اس سے کم)</option>
+                <option value="Matric / Grade 10">میٹرک / دسویں جماعت</option>
+                <option value="Intermediate / Grade 12">انٹرمیڈیٹ / بارہویں (ایف ایس سی / ایف اے)</option>
+                <option value="Bachelor degree">بیچلر ڈگری یا اس کے مساوی</option>
+                <option value="Master degree">ماسٹر ڈگری یا اس سے اوپر</option>
+                <option value="No formal education">کوئی باضابطہ تعلیم نہیں</option>
               </select>
             </div>
             <div class="field">
-              <label for="employment">Current employment status</label>
+              <label for="employment">موجودہ ملازمت کی صورتحال</label>
               <select id="employment" name="employment">
-                <option value="">Prefer not to say</option>
-                <option value="Full-time">Working full-time</option>
-                <option value="Part-time">Working part-time</option>
-                <option value="Caregiver">Family caregiver / homemaker</option>
-                <option value="Unemployed">Currently unemployed</option>
-                <option value="Student">Currently a student</option>
-                <option value="Other">Other</option>
+                <option value="">بتانا نہیں چاہتے</option>
+                <option value="Full-time">مکمل وقت ملازمت</option>
+                <option value="Part-time">جز وقتی ملازمت</option>
+                <option value="Caregiver">گھر کی دیکھ بھال / گھریلو خاتون</option>
+                <option value="Unemployed">بے روزگار</option>
+                <option value="Student">طالب علم</option>
+                <option value="Other">دیگر</option>
               </select>
             </div>
           </div>
 
           <div class="form-row single">
             <div class="field">
-              <label for="englishLevel">English language level <span class="req">*</span></label>
+              <label for="englishLevel">انگریزی زبان کی سطح <span class="req">*</span></label>
               <select id="englishLevel" name="englishLevel" required>
-                <option value="">Select one&hellip;</option>
-                <option value="Beginner">Beginner &mdash; very basic understanding</option>
-                <option value="Intermediate">Intermediate &mdash; can read and write reasonably well</option>
-                <option value="Advanced">Advanced &mdash; comfortable reading and writing in English</option>
-                <option value="Fluent">Fluent / Native</option>
+                <option value="">ایک منتخب کریں&hellip;</option>
+                <option value="Beginner">ابتدائی &mdash; بہت بنیادی سمجھ</option>
+                <option value="Intermediate">درمیانی &mdash; پڑھ اور لکھ سکتے ہیں</option>
+                <option value="Advanced">اعلیٰ &mdash; انگریزی میں پڑھنا لکھنا آسان ہے</option>
+                <option value="Fluent">روانی / مادری زبان کی سطح</option>
               </select>
             </div>
           </div>
 
           <div class="form-row single">
             <div class="field">
-              <label for="motivation">Why do you want to pursue nursing? <span class="req">*</span></label>
-              <textarea id="motivation" name="motivation" rows="4" required minlength="40" placeholder="Tell us in a few sentences why nursing is the right path for you."></textarea>
-              <div class="field-help">Minimum 40 characters.</div>
+              <label for="motivation">آپ نرسنگ کیوں کرنا چاہتے ہیں؟ <span class="req">*</span></label>
+              <textarea id="motivation" name="motivation" rows="4" required minlength="40" placeholder="چند جملوں میں بتائیں کہ نرسنگ آپ کے لیے کیوں صحیح راستہ ہے۔"></textarea>
+              <div class="field-help">کم از کم 40 حروف درج کریں۔</div>
             </div>
           </div>
 
           <div class="form-row single">
             <div class="field">
-              <label for="usGoal">Are you interested in the U.S. employment / visa pathway?</label>
+              <label for="usGoal">کیا آپ امریکہ میں ملازمت / ویزا کے راستے میں دلچسپی رکھتے ہیں؟</label>
               <select id="usGoal" name="usGoal">
-                <option value="">Select one&hellip;</option>
-                <option value="Yes, very interested">Yes, very interested in U.S. opportunities</option>
-                <option value="Possibly interested">Possibly interested &mdash; want to learn more</option>
-                <option value="Not my focus">Not my primary focus right now</option>
+                <option value="">ایک منتخب کریں&hellip;</option>
+                <option value="Yes, very interested">ہاں، بہت زیادہ دلچسپی ہے</option>
+                <option value="Possibly interested">شاید &mdash; مزید جاننا چاہتے ہیں</option>
+                <option value="Not my focus">ابھی میری ترجیح نہیں</option>
               </select>
             </div>
           </div>
 
           <div class="form-row single">
             <div class="field">
-              <label for="referral">How did you hear about Calby Learning?</label>
+              <label for="referral">آپ کو Calby Learning کے بارے میں کیسے پتہ چلا؟</label>
               <select id="referral" name="referral">
-                <option value="">Select one&hellip;</option>
-                <option value="WhatsApp / Forwarded message">WhatsApp / Forwarded message</option>
-                <option value="Facebook">Facebook</option>
-                <option value="Instagram">Instagram</option>
-                <option value="Search engine">Search engine (Google, etc.)</option>
-                <option value="Friend / Family">Friend or family member</option>
-                <option value="Other">Other</option>
+                <option value="">ایک منتخب کریں&hellip;</option>
+                <option value="WhatsApp / Forwarded message">واٹس ایپ / فارورڈ شدہ پیغام</option>
+                <option value="Facebook">فیس بک</option>
+                <option value="Instagram">انسٹاگرام</option>
+                <option value="Search engine">سرچ انجن (گوگل وغیرہ)</option>
+                <option value="Friend / Family">دوست یا خاندان</option>
+                <option value="Other">دیگر</option>
               </select>
             </div>
           </div>
 
           <label class="checkbox-row">
             <input type="checkbox" id="acknowledge" name="acknowledge" required>
-            <span>I understand this is an application to the Calby Learning Online Nursing Program. Any employment or visa pathways are subject to program requirements, employer participation, and applicable immigration laws, and are not guaranteed. <span class="req">*</span></span>
+            <span>میں سمجھتا/سمجھتی ہوں کہ یہ Calby Learning آن لائن نرسنگ پروگرام میں داخلے کی درخواست ہے۔ ملازمت یا ویزا کے مواقع پروگرام کی شرائط، آجر کی شرکت اور متعلقہ امیگریشن قوانین کے تابع ہیں اور ان کی ضمانت نہیں دی جاتی۔ <span class="req">*</span></span>
           </label>
 
           <label class="checkbox-row">
             <input type="checkbox" id="contact-consent" name="contactConsent">
-            <span>Calby may contact me via email and WhatsApp/SMS about my application and program details.</span>
+            <span>Calby مجھ سے میری درخواست اور پروگرام کی تفصیلات کے بارے میں ای میل اور واٹس ایپ/SMS کے ذریعے رابطہ کر سکتی ہے۔</span>
           </label>
 
           <input type="hidden" name="visitorId" id="visitorId">
@@ -214,10 +240,10 @@
           <div id="form-error" class="alert alert-error" style="display:none;"></div>
 
           <button type="submit" class="btn btn-primary btn-block" id="submit-btn" data-track="nursing-pk-submit" style="margin-top:10px;">
-            Submit Application
+            درخواست جمع کروائیں
           </button>
           <p class="muted text-center" style="margin-top:14px; font-size:.9rem;">
-            By submitting you agree we may contact you about admissions. Application fee of 1,500 PKR is non-refundable.
+            جمع کروانے سے آپ اتفاق کرتے ہیں کہ ہم داخلے کے بارے میں آپ سے رابطہ کر سکتے ہیں۔ 1,500 روپے کی درخواست فیس واپس نہیں ہوگی۔
           </p>
         </form>
 
@@ -234,28 +260,28 @@
             <span class="brand-name" style="color:#fff;">Cal<span>by</span></span>
           </a>
           <p style="max-width:36ch; margin-top:14px; color:rgba(255,255,255,.7);">
-            Calby Learning &mdash; Online Nursing Program for aspiring healthcare professionals.
+            Calby Learning &mdash; صحت کی دیکھ بھال کے خواہشمند افراد کے لیے آن لائن نرسنگ پروگرام۔
           </p>
         </div>
         <div>
-          <h4>Program</h4>
-          <p><a href="nursing-program-pk.html">Nursing Program Info</a></p>
-          <p><a href="program.html">Curriculum</a></p>
-          <p><a href="faq.html">FAQ</a></p>
+          <h4>پروگرام</h4>
+          <p><a href="nursing-program-pk.html">نرسنگ پروگرام کی معلومات</a></p>
+          <p><a href="program.html">نصاب</a></p>
+          <p><a href="faq.html">اکثر پوچھے جانے والے سوالات</a></p>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h4>رابطہ کریں</h4>
           <p><a href="tel:+18063195785">+1 (806) 319-5785</a></p>
           <p><a href="mailto:representativecalby@gmail.com">representativecalby@gmail.com</a></p>
         </div>
         <div>
-          <h4>Apply</h4>
-          <p><a href="nursing-program-pk.html">Program Info</a></p>
-          <p><a href="nursing-program-pk-apply.html">Application Form</a></p>
+          <h4>درخواست</h4>
+          <p><a href="nursing-program-pk.html">پروگرام کی معلومات</a></p>
+          <p><a href="nursing-program-pk-apply.html">درخواست فارم</a></p>
         </div>
       </div>
-      <p class="footer-support">Need help? <strong>WhatsApp/Call:</strong> <a href="tel:+18063195785">+1 (806) 319-5785</a></p>
-      <p class="footer-copy">&copy; 2026 Calby Learning. All rights reserved.</p>
+      <p class="footer-support">مدد چاہیے؟ <strong>واٹس ایپ/کال:</strong> <a href="tel:+18063195785">+1 (806) 319-5785</a></p>
+      <p class="footer-copy">&copy; 2026 Calby Learning. تمام حقوق محفوظ ہیں۔</p>
     </div>
   </footer>
 
@@ -305,14 +331,14 @@
         }
       });
       if (!valid) {
-        errBox.textContent = "Please complete all required fields before submitting.";
+        errBox.textContent = "براہ کرم جمع کروانے سے پہلے تمام ضروری خانے مکمل کریں۔";
         errBox.style.display = "block";
         errBox.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = "Submitting\u2026";
+      btn.textContent = "جمع کروایا جا رہا ہے\u2026";
 
       var data = {
         submittedAt:    new Date().toISOString(),
@@ -339,10 +365,10 @@
 
       var scriptUrl = (window.CALBY_CONFIG && window.CALBY_CONFIG.scriptUrl) || "";
       if (!scriptUrl) {
-        errBox.textContent = "Configuration error: script URL not set. Contact support.";
+        errBox.textContent = "ترتیب میں خرابی: اسکرپٹ URL سیٹ نہیں ہے۔ سپورٹ سے رابطہ کریں۔";
         errBox.style.display = "block";
         btn.disabled = false;
-        btn.textContent = "Submit Application";
+        btn.textContent = "درخواست جمع کروائیں";
         return;
       }
 
@@ -360,10 +386,10 @@
         }
       })
       .catch(function (err) {
-        errBox.textContent = "Something went wrong: " + err.message + ". Please email representativecalby@gmail.com or WhatsApp +1 (806) 319-5785.";
+        errBox.textContent = "کچھ غلط ہو گیا: " + err.message + "۔ براہ کرم representativecalby@gmail.com پر ای میل کریں یا واٹس ایپ +1 (806) 319-5785 کریں۔";
         errBox.style.display = "block";
         btn.disabled = false;
-        btn.textContent = "Submit Application";
+        btn.textContent = "درخواست جمع کروائیں";
       });
     });
   })();
