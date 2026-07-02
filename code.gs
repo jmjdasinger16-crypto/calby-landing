@@ -5,6 +5,7 @@
 //   POST type:"application"    → written to the "Applications" sheet
 //   POST type:"acceptance"     → written to the "Acceptances" sheet
 //   POST type:"calby-connect"  → written to the "Calby Connect" sheet
+//   POST type:"nursing-pk"     → written to the "Nursing PK Applications" sheet
 //   POST type:"pageview"/"event" → written to the "Visits" sheet
 //   GET  action:"read"         → returns JSON summary for admin dashboard
 // =============================================================
@@ -42,6 +43,8 @@ function doPost(e) {
       handleAcceptance(data);
     } else if (type === "calby-connect") {
       handleCalbyConnect(data);
+    } else if (type === "nursing-pk") {
+      handleNursingPK(data);
     } else if (type === "pageview" || type === "event") {
       writeVisit(parsed);
     } else {
@@ -58,6 +61,66 @@ function doPost(e) {
       .createTextOutput(JSON.stringify({ result: "error", message: err.message }))
       .setMimeType(ContentService.MimeType.JSON);
   }
+}
+
+
+// =============================================================
+// NURSING-PK APPLICATION handler
+// =============================================================
+function handleNursingPK(d) {
+  var sheet = getOrCreateSheet_("Nursing PK Applications", [
+    "Timestamp", "First Name", "Last Name", "Email", "Phone",
+    "Date of Birth", "Country", "City / Province",
+    "Education Level", "Employment Status", "English Level",
+    "Motivation", "US Goal", "How Did You Hear",
+    "Contact Consent", "Paid", "Visitor ID", "Session ID", "Referrer URL"
+  ]);
+
+  sheet.appendRow([
+    d.submittedAt    || new Date().toISOString(),
+    d.firstName      || "",
+    d.lastName       || "",
+    d.email          || "",
+    d.phone          || "",
+    d.dob            || "",
+    d.country        || "",
+    d.address        || "",
+    d.educationLevel || "",
+    d.employment     || "",
+    d.englishLevel   || "",
+    d.motivation     || "",
+    d.usGoal         || "",
+    d.howDidYouHear  || "",
+    d.contactConsent ? "Yes" : "No",
+    d.paid           || "",
+    d.visitorId      || "",
+    d.sessionId      || "",
+    d.referrerUrl    || ""
+  ]);
+
+  MailApp.sendEmail({
+    to:      NOTIFICATION_EMAIL,
+    subject: "\uD83E\uDE7A New Nursing PK Application \u2014 " + d.firstName + " " + d.lastName,
+    body: [
+      "A new Online Nursing Program (PK) application has been submitted.",
+      "",
+      "Name:          " + d.firstName + " " + d.lastName,
+      "Email:         " + d.email,
+      "Phone/WA:      " + d.phone,
+      "Date of Birth: " + (d.dob || ""),
+      "Country:       " + (d.country || ""),
+      "Location:      " + (d.address || ""),
+      "Education:     " + (d.educationLevel || ""),
+      "English Level: " + (d.englishLevel || ""),
+      "US Goal:       " + (d.usGoal || ""),
+      "Heard via:     " + (d.howDidYouHear || ""),
+      "",
+      "Motivation:",
+      d.motivation || "",
+      "",
+      "Submitted:     " + (d.submittedAt || "")
+    ].join("\n")
+  });
 }
 
 
@@ -80,7 +143,7 @@ function handleCalbyConnect(d) {
 
   MailApp.sendEmail({
     to:      NOTIFICATION_EMAIL,
-    subject: "🌐 New Calby Connect Application — " + d.firstName + " " + d.lastName,
+    subject: "\uD83C\uDF10 New Calby Connect Application \u2014 " + d.firstName + " " + d.lastName,
     body: [
       "A new Calby Connect virtual assistant application has been submitted.",
       "",
@@ -167,7 +230,7 @@ function handleApplication(d) {
 
   MailApp.sendEmail({
     to:      NOTIFICATION_EMAIL,
-    subject: "📋 New Calby Application — " + d.firstName + " " + d.lastName,
+    subject: "\uD83D\uDCCB New Calby Application \u2014 " + d.firstName + " " + d.lastName,
     body: [
       "A new grant application has been submitted.",
       "",
@@ -253,7 +316,7 @@ function handleAcceptance(d) {
 
   MailApp.sendEmail({
     to:      NOTIFICATION_EMAIL,
-    subject: "📋 New Calby Grant Acceptance — " + d.firstName + " " + d.lastName,
+    subject: "\uD83D\uDCCB New Calby Grant Acceptance \u2014 " + d.firstName + " " + d.lastName,
     body: [
       "A new grant acceptance form has been submitted.",
       "",
@@ -279,9 +342,10 @@ function handleAcceptance(d) {
 // READ — admin dashboard summary
 // =============================================================
 function readSummary(days) {
-  var visits   = readSheet_("Visits");
-  var apps     = readSheet_("Applications");
-  var connects = readSheet_("Calby Connect");
+  var visits      = readSheet_("Visits");
+  var apps        = readSheet_("Applications");
+  var connects    = readSheet_("Calby Connect");
+  var nursingApps = readSheet_("Nursing PK Applications");
 
   var cutoff = days > 0 ? new Date(Date.now() - days * 24 * 60 * 60 * 1000) : null;
 
@@ -335,7 +399,22 @@ function readSummary(days) {
     };
   });
 
-  return { ok: true, visits: v, applications: a, calbyConnect: c };
+  var np = nursingApps.filter(within).map(function(r) {
+    return {
+      submittedAt:  toIso(r.Timestamp || r.submittedAt),
+      firstName:    r["First Name"]        || "",
+      lastName:     r["Last Name"]         || "",
+      email:        r.Email               || "",
+      phone:        r.Phone               || "",
+      country:      r.Country             || "",
+      address:      r["City / Province"]  || "",
+      englishLevel: r["English Level"]    || "",
+      usGoal:       r["US Goal"]          || "",
+      paid:         r.Paid                || ""
+    };
+  });
+
+  return { ok: true, visits: v, applications: a, calbyConnect: c, nursingPK: np };
 }
 
 
