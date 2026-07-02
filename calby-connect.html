@@ -26,6 +26,8 @@
       --color-accent-hover:   #c98900;
       --color-success:        #1a7a45;
       --color-success-light:  #e6f5ed;
+      --color-facebook:       #1877f2;
+      --color-facebook-hover: #0c5ec7;
       --color-hero-top:       #0b3d6e;
       --color-hero-bottom:    #072d52;
       --font-display: 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
@@ -141,10 +143,41 @@
     .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
     .form-note { text-align: center; font-size: var(--text-xs); color: var(--color-text-faint); margin-top: var(--space-4); }
     .form-error-banner { display: none; background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c; border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: var(--text-sm); margin-top: var(--space-4); text-align: center; }
+    /* ── Success Screen ── */
     .success-screen { display: none; text-align: center; padding: var(--space-10) var(--space-4); }
     .success-icon { width: 72px; height: 72px; background: var(--color-success-light); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin-inline: auto; margin-bottom: var(--space-5); color: var(--color-success); }
     .success-screen h3 { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800; margin-bottom: var(--space-3); }
     .success-screen p { font-size: var(--text-base); color: var(--color-text-muted); max-width: 38ch; margin-inline: auto; }
+    .success-screen .success-next-steps { margin-top: var(--space-8); background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: var(--radius-lg); padding: var(--space-6); text-align: left; }
+    .success-screen .success-next-steps h4 { font-family: var(--font-display); font-weight: 800; font-size: var(--text-base); color: var(--color-text); margin-bottom: var(--space-4); display: flex; align-items: center; gap: var(--space-2); }
+    .success-screen .success-next-steps ol { list-style: none; display: flex; flex-direction: column; gap: var(--space-3); padding: 0; }
+    .success-screen .success-next-steps ol li { display: flex; align-items: flex-start; gap: var(--space-3); font-size: var(--text-sm); color: var(--color-text); line-height: 1.6; }
+    .success-screen .success-next-steps ol li .step-num { width: 26px; height: 26px; border-radius: var(--radius-full); background: var(--color-facebook); color: white; font-family: var(--font-display); font-weight: 800; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .success-screen .success-next-steps ol li .step-num.step-gold { background: var(--color-accent); color: var(--color-text); }
+    .btn-facebook { display: inline-flex; align-items: center; gap: var(--space-2); background: var(--color-facebook); color: white; font-family: var(--font-display); font-weight: 700; font-size: var(--text-sm); padding: var(--space-3) var(--space-6); border-radius: var(--radius-full); text-decoration: none; transition: background var(--transition), transform var(--transition), box-shadow var(--transition); box-shadow: 0 3px 12px rgba(24,119,242,0.35); margin-top: var(--space-5); }
+    .btn-facebook:hover { background: var(--color-facebook-hover); transform: translateY(-2px); }
+    /* ── Next Steps Banner (below form section) ── */
+    .next-steps-section { background: #eff6ff; border-top: 3px solid var(--color-facebook); padding-block: clamp(var(--space-12),6vw,var(--space-20)); }
+    .next-steps-section .section__eyebrow { color: var(--color-facebook); }
+    .next-steps-section .section__title { color: var(--color-text); }
+    .next-steps-section .section__subtitle { color: var(--color-text-muted); }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px,100%),1fr)); gap: var(--space-6); margin-top: clamp(var(--space-8),4vw,var(--space-12)); }
+    .step-card { background: white; border: 1px solid #bfdbfe; border-radius: var(--radius-lg); padding: var(--space-8); position: relative; transition: box-shadow var(--transition), transform var(--transition); }
+    .step-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .step-card__num { width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--color-facebook); color: white; font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-5); }
+    .step-card.step-card--highlight .step-card__num { background: var(--color-accent); color: var(--color-text); }
+    .step-card__title { font-family: var(--font-display); font-weight: 700; font-size: var(--text-base); margin-bottom: var(--space-3); color: var(--color-text); }
+    .step-card__desc { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.7; }
+    .step-card--facebook-feature { background: var(--color-facebook); color: white; border-color: var(--color-facebook); }
+    .step-card--facebook-feature .step-card__num { background: rgba(255,255,255,0.2); color: white; }
+    .step-card--facebook-feature .step-card__title { color: white; }
+    .step-card--facebook-feature .step-card__desc { color: rgba(255,255,255,0.85); }
+    .step-card--facebook-feature .fb-badge { display: inline-flex; align-items: center; gap: var(--space-2); background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); color: white; font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px var(--space-3); border-radius: var(--radius-full); margin-bottom: var(--space-3); }
+    .btn-facebook-large { display: inline-flex; align-items: center; gap: var(--space-3); background: white; color: var(--color-facebook); font-family: var(--font-display); font-weight: 800; font-size: var(--text-base); padding: var(--space-4) var(--space-8); border-radius: var(--radius-full); text-decoration: none; transition: background var(--transition), transform var(--transition), box-shadow var(--transition); box-shadow: 0 4px 20px rgba(0,0,0,0.2); margin-top: var(--space-5); }
+    .btn-facebook-large:hover { background: #e8f4fe; transform: translateY(-2px); }
+    .next-steps-cta-wrap { text-align: center; margin-top: clamp(var(--space-10),4vw,var(--space-16)); }
+    .next-steps-cta-wrap p { font-size: var(--text-base); color: var(--color-text-muted); max-width: 50ch; margin-inline: auto; margin-bottom: var(--space-6); }
+    .next-steps-cta-wrap strong { color: var(--color-text); }
     .footer { background: var(--color-hero-bottom); color: rgba(255,255,255,0.6); padding-block: var(--space-10); text-align: center; font-size: var(--text-sm); }
     .footer__brand { font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); color: white; margin-bottom: var(--space-3); display: block; }
     .footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
@@ -348,16 +381,102 @@
           <p class="form-note">Your information is private and will only be used to contact you about this opportunity.</p>
         </form>
 
+        <!-- ── SUCCESS SCREEN ── -->
         <div class="success-screen" id="successScreen" role="status" aria-live="polite">
           <div class="success-icon" aria-hidden="true">
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <h3>Application Received!</h3>
           <p>Thank you for applying to Calby Connect. We'll review your information and reach out within 24 hours to get you started.</p>
+
+          <!-- Next Steps inside success screen -->
+          <div class="success-next-steps">
+            <h4>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1877f2" stroke-width="2.5" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+              Your Next Steps to Begin Work
+            </h4>
+            <ol>
+              <li>
+                <span class="step-num" aria-hidden="true">1</span>
+                <span><strong>Follow our Facebook page</strong> — This is required to begin work. All assignments, updates, and team communications are posted there first. Don't miss anything!</span>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">2</span>
+                <span><strong>Send us a message on Facebook</strong> — Once you've followed the page, message us directly to let us know you've applied and are ready to start.</span>
+              </li>
+              <li>
+                <span class="step-num step-gold" aria-hidden="true">3</span>
+                <span><strong>Wait for your onboarding instructions</strong> — We'll send your first assignment and all the details you need to get started earning right away.</span>
+              </li>
+            </ol>
+            <div style="text-align:center;">
+              <a href="https://www.facebook.com/CalbyConnect" target="_blank" rel="noopener noreferrer" class="btn-facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                Follow &amp; Message Us on Facebook
+              </a>
+            </div>
+          </div>
         </div>
+        <!-- ── /SUCCESS SCREEN ── -->
+
       </div>
     </div>
   </section>
+
+  <!-- ══════════════════════════════════════════════════
+       NEXT STEPS SECTION — shown to all page visitors
+       ══════════════════════════════════════════════════ -->
+  <section class="next-steps-section" id="next-steps" aria-labelledby="next-steps-title">
+    <div class="container--wide">
+      <div class="section__header reveal">
+        <span class="section__eyebrow">After You Apply</span>
+        <h2 class="section__title" id="next-steps-title">How to Begin Work — 3 Simple Steps</h2>
+        <p class="section__subtitle">After submitting your application, follow these steps to get onboarded and start earning as quickly as possible.</p>
+      </div>
+      <div class="steps-grid">
+
+        <!-- Step 1 — FACEBOOK FOLLOW (featured/highlighted) -->
+        <article class="step-card step-card--facebook-feature reveal" aria-labelledby="step1-title">
+          <span class="fb-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Most Important Step
+          </span>
+          <div class="step-card__num" aria-hidden="true">1</div>
+          <h3 class="step-card__title" id="step1-title">Follow Our Facebook Page</h3>
+          <p class="step-card__desc">This is the #1 requirement to begin working. All job assignments, training materials, announcements, and team updates are shared exclusively through our Facebook page. You must follow it to receive work.</p>
+          <a href="https://www.facebook.com/CalbyConnect" target="_blank" rel="noopener noreferrer" class="btn-facebook-large">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Follow Us on Facebook
+          </a>
+        </article>
+
+        <!-- Step 2 — MESSAGE US -->
+        <article class="step-card reveal" aria-labelledby="step2-title">
+          <div class="step-card__num" style="background: var(--color-facebook);" aria-hidden="true">2</div>
+          <h3 class="step-card__title" id="step2-title">Message Us on Facebook</h3>
+          <p class="step-card__desc">After following our page, send us a direct message on Facebook to let us know you've applied and you're ready to get started. Include your full name and the availability you selected on the form.</p>
+        </article>
+
+        <!-- Step 3 — GET ONBOARDED -->
+        <article class="step-card step-card--highlight reveal" aria-labelledby="step3-title">
+          <div class="step-card__num" aria-hidden="true">3</div>
+          <h3 class="step-card__title" id="step3-title">Receive Your First Assignment</h3>
+          <p class="step-card__desc">Once we confirm your application, we'll send your onboarding instructions and your very first task. Complete it and you'll receive your first payout the same day — no delays.</p>
+        </article>
+
+      </div>
+
+      <!-- Bottom CTA reminder -->
+      <div class="next-steps-cta-wrap reveal">
+        <p><strong>Ready to start?</strong> Following our Facebook page is the single most important action you can take right now. Every update, assignment, and team announcement lives there — don't get left behind.</p>
+        <a href="https://www.facebook.com/CalbyConnect" target="_blank" rel="noopener noreferrer" class="btn-facebook" style="font-size: var(--text-base); padding: var(--space-4) var(--space-10);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          Follow Calby Connect on Facebook
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- ══ /NEXT STEPS SECTION ══ -->
 
   <footer class="footer">
     <div class="container">
