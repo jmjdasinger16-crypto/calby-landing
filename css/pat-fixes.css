@@ -1,0 +1,99 @@
+/* Targeted fixes for the replacement landing page */
+.hero,
+.hero h1,
+.hero h1 em,
+.hero p,
+.hero-actions strong,
+.hero-actions small {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 { color: #101a31; }
+.hero h1 em { color: #0864a9; }
+.hero p { color: #526070; }
+
+.locations {
+  padding: 110px 0;
+  background: #f4f5f6;
+  border-bottom: 1px solid #ddd;
+}
+
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 42px;
+}
+
+.city-grid span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 62px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid #dfe2e6;
+  color: #075da6;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.city-grid span::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #075da6;
+}
+
+.footer-brand img {
+  height: 75px;
+  width: auto;
+  object-fit: contain;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  background: #fff;
+  padding: 5px;
+}
+
+@media (max-width: 850px) {
+  .city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    background: #fdfbf7 !important;
+    color: #101a31 !important;
+  }
+
+  .hero::before,
+  .hero::after {
+    opacity: 0 !important;
+  }
+
+  .hero-grid > div:first-child {
+    position: relative;
+    z-index: 3;
+  }
+
+  .hero h1 {
+    color: #101a31 !important;
+    text-shadow: none !important;
+  }
+
+  .hero h1 em {
+    color: #0864a9 !important;
+  }
+
+  .hero p {
+    color: #526070 !important;
+    opacity: 1 !important;
+  }
+
+  .hero-actions strong { color: #101a31 !important; }
+  .hero-actions small { color: #68727e !important; }
+  .locations { padding: 80px 0; }
+  .city-grid { grid-template-columns: 1fr; }
+}
