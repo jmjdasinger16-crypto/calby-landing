@@ -57,8 +57,6 @@ app.get("/api/admin-data", async (req, res) => {
   }
 });
 
-// Keep the replacement homepage isolated from the older shared stylesheet.
-// All other HTML pages continue receiving the shared sitewide visual layer.
 app.get(/^\/(?:[^/]+(?:\.html)?)?$/, (req, res, next) => {
   if (path.extname(req.path) && !req.path.endsWith(".html")) return next();
   const requested = req.path === "/" ? "index.html" : req.path.slice(1);
@@ -67,7 +65,17 @@ app.get(/^\/(?:[^/]+(?:\.html)?)?$/, (req, res, next) => {
   if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) return next();
 
   let html = fs.readFileSync(filePath, "utf8");
-  if (filename !== "index.html") {
+
+  if (filename === "index.html") {
+    const fixesLink = '<link rel="stylesheet" href="/css/pat-fixes.css">';
+    if (!html.includes("/css/pat-fixes.css")) html = html.replace("</head>", `  ${fixesLink}\n</head>`);
+
+    html = html.replace('<strong>50</strong><span>Eligible States</span>', '<strong>48</strong><span>Eligible States</span>');
+
+    const oldMap = /<section class="map">[\s\S]*?<\/section>/;
+    const cityList = `<section class="locations"><div class="wrap center"><h2>Nationwide Partner Network</h2><p>We partner with accredited institutions across the country to provide localized clinical rotations. Regional support is headquartered in Lubbock, TX.</p><div class="city-grid"><span>Seattle</span><span>San Francisco</span><span>Los Angeles</span><span>Denver</span><span>Lubbock, TX</span><span>Dallas</span><span>Chicago</span><span>Atlanta</span><span>New York</span><span>Washington, DC</span><span>Miami</span></div></div></section>`;
+    html = html.replace(oldMap, cityList);
+  } else {
     const refreshLink = '<link rel="stylesheet" href="/css/site-refresh.css">';
     if (!html.includes("/css/site-refresh.css")) html = html.replace("</head>", `  ${refreshLink}\n</head>`);
   }
