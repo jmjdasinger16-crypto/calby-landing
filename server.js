@@ -46,8 +46,6 @@ app.get("/healthz", (_req, res) => {
 });
 
 // --- admin data proxy (avoids CORS) ---------------------------
-// The browser calls this same-origin endpoint; our server then
-// fetches the Apps Script URL. No CORS headache.
 app.get("/api/admin-data", async (req, res) => {
   const url = process.env.APPS_SCRIPT_URL;
   if (!url) {
@@ -66,6 +64,29 @@ app.get("/api/admin-data", async (req, res) => {
   }
 });
 
+// --- sitewide HTML styling ------------------------------------
+// Serve every top-level HTML page through one small injector so the
+// shared visual refresh applies consistently to current and future pages.
+app.get(/^\/(?:[^/]+(?:\.html)?)?$/, (req, res, next) => {
+  if (path.extname(req.path) && !req.path.endsWith(".html")) return next();
+
+  const requested = req.path === "/" ? "index.html" : req.path.slice(1);
+  const filename = requested.endsWith(".html") ? requested : `${requested}.html`;
+  const filePath = path.join(ROOT, filename);
+
+  if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) return next();
+
+  let html = fs.readFileSync(filePath, "utf8");
+  const refreshLink = '<link rel="stylesheet" href="/css/site-refresh.css">';
+  if (!html.includes("/css/site-refresh.css")) {
+    html = html.replace("</head>", `  ${refreshLink}\n</head>`);
+  }
+
+  res.type("html");
+  res.setHeader("Cache-Control", "public, max-age=60");
+  res.send(html);
+});
+
 // --- static files ---------------------------------------------
 app.use(express.static(ROOT, {
   index: ["index.html"],
@@ -76,7 +97,12 @@ app.use(express.static(ROOT, {
 app.use((req, res) => {
   const fourOhFour = path.join(ROOT, "404.html");
   if (fs.existsSync(fourOhFour)) {
-    res.status(404).sendFile(fourOhFour);
+    let html = fs.readFileSync(fourOhFour, "utf8");
+    const refreshLink = '<link rel="stylesheet" href="/css/site-refresh.css">';
+    if (!html.includes("/css/site-refresh.css")) {
+      html = html.replace("</head>", `  ${refreshLink}\n</head>`);
+    }
+    res.status(404).type("html").send(html);
   } else {
     res.status(404).send("Not found");
   }
